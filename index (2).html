@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shristi Sahani — Engineer</title>
+<meta name="description" content="Shristi Sahani — Electrical & Computer Science Engineering, VIT. Embedded systems, electronic hardware, instrumentation, robotics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: romantic and precise — an engineer's portfolio dressed like a Tuscan garden invitation.
+   IDEA: a Renaissance garden studio where glittering dust sculpts machines; the bearing is taken apart and put back like a keepsake.
+   PICTURE: full-screen particle sculptures in sage, rose and gold over parchment, with lace between chapters.
+   COLOUR and TYPE: parchment ground, olive-sage and sky haze, rose-red script, burgundy velvet, gold leaf; Cormorant Garamond caps, Pinyon Script accents, EB Garamond body.
+   LAYOUT: one screen per chapter, a short pinned teardown, big readable copy. */
+:root{color-scheme:light;--bg:#ece5d3;--ink:#2e2a22;--dim:#5d5847;--rose:#b8473e;--sage:#5f7a62;--wine:#5a1a24;--gold:#a8873f;--line:rgba(46,42,34,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "EB Garamond",Georgia,serif;overflow-x:clip;cursor:none}
+@media(hover:none){body{cursor:auto}.cur,.cdot{display:none}}
+.haze{position:fixed;inset:0;z-index:-3;background:
+ radial-gradient(50% 45% at 8% 8%,#c3cba6,transparent 70%),
+ radial-gradient(50% 45% at 95% 5%,#cfdbe0,transparent 70%),
+ radial-gradient(45% 45% at 90% 95%,#e8c6bd,transparent 70%),
+ radial-gradient(40% 40% at 8% 95%,#ecdcb3,transparent 70%),#ece5d3}
+.haze::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .4 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.beams{position:fixed;inset:-20%;z-index:-2;pointer-events:none;opacity:.45;filter:blur(30px);
+ background:repeating-linear-gradient(115deg,transparent 0 9%,rgba(255,250,236,.95) 11% 13%,transparent 16% 26%);animation:beam 18s ease-in-out infinite alternate}
+@keyframes beam{to{transform:translateX(6%) translateY(-3%)}}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.mono{font:italic 400 17px/1.4 "EB Garamond",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--sage)}
+.disp{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0}
+.co{font-family:"Pinyon Script",cursive;font-weight:400;text-transform:none;letter-spacing:0;color:var(--rose);font-size:1.08em;line-height:1}
+.co .w{padding:.12em .2em .16em;margin:-.12em -.2em -.16em}
+.dim{color:var(--dim)}
+.cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:100;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+.cur.big{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(184,71,62,.12);border-color:var(--rose)}
+.cdot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:101}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(3vw,16px)}
+nav .links{display:flex;gap:28px;font-size:18px}
+nav .links a{position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:var(--rose);transition:right .3s}
+nav .links a:hover::after{right:0}
+.logo{font:400 34px/1 "Pinyon Script",cursive;color:var(--wine)}.logo span{color:var(--rose)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--wine);color:#f4ecdb;font-size:17px;box-shadow:inset 0 0 0 1px rgba(214,180,110,.5);transition:background .25s}
+.pill:hover{background:var(--rose)}
+section{position:relative;min-height:100svh}
+main>section:not(#hero):not(#anatomy)::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;z-index:1;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='30'%3E%3Cpath d='M0 0h40v10a10 10 0 0 1-20 0a10 10 0 0 1-20 0z' fill='%23f6f1e4'/%3E%3Ccircle cx='10' cy='9' r='4.5' fill='none' stroke='%23b8bf9f' stroke-width='1'/%3E%3Ccircle cx='30' cy='9' r='4.5' fill='none' stroke='%23b8bf9f' stroke-width='1'/%3E%3Ccircle cx='20' cy='4' r='1.4' fill='%23b8bf9f'/%3E%3Ccircle cx='0' cy='4' r='1.4' fill='%23b8bf9f'/%3E%3Cpath d='M2 20a3 3 0 0 0 6 0M22 20a3 3 0 0 0 6 0' fill='none' stroke='%23f6f1e4' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x top;filter:drop-shadow(0 2px 2px rgba(80,70,40,.12))}
+.pad{padding:130px max(4vw,18px) 70px;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+h2.disp{font-size:clamp(46px,6vw,96px)}
+.lead{font-size:clamp(20px,1.7vw,25px);max-width:580px;margin:0}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.on .w>span{transform:none}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .9s .25s,transform .9s .25s}
+.on .fade{opacity:1;transform:none}
+/* hero */
+#hero{height:100svh;min-height:680px}
+.n1,.n2{position:absolute;font-size:clamp(68px,13vw,210px)}
+.n1{left:max(3vw,16px);top:15vh;font-weight:600;letter-spacing:.02em}
+.n2{right:max(4vw,16px);top:46vh;font-size:clamp(84px,15vw,250px)}
+.hinfo{position:absolute;left:max(3vw,16px);bottom:7vh;max-width:min(540px,90vw)}
+.hinfo b{display:block;font:600 clamp(24px,2.2vw,32px)/1.15 "Cormorant Garamond",serif}
+.hinfo p{margin:6px 0 0;font-size:19px;color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{padding:6px 16px;border:1px solid rgba(95,122,98,.45);border-radius:999px;background:rgba(246,241,228,.65);font-size:17px;color:var(--sage)}
+/* anatomy (pinned) */
+#anatomy{height:250vh}
+.sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.sticky h2{transition:opacity .2s;position:absolute;left:max(4vw,18px);top:120px}
+.cap{position:absolute;left:max(4vw,18px);bottom:9vh;max-width:min(560px,88vw);font:600 clamp(26px,2.4vw,36px)/1.2 "Cormorant Garamond",serif;transition:opacity .4s}
+.bar{position:absolute;right:max(4vw,18px);bottom:9vh;width:160px;height:2px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--rose)}
+.lbl{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .35s}
+.lbl::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 5px rgba(184,71,62,.2)}
+.lbl::after{content:"";position:absolute;left:0;bottom:0;width:1px;height:var(--h,70px);background:var(--ink)}
+.lbl div{position:absolute;left:-2px;bottom:var(--h,70px);transform:translateY(-6px);white-space:nowrap;padding:8px 16px;border-radius:4px;background:rgba(246,241,228,.94);border:1px solid rgba(168,135,63,.45);box-shadow:0 10px 30px rgba(80,60,30,.14)}
+.lbl.dn::after{bottom:auto;top:0}.lbl.dn div{bottom:auto;top:var(--h,70px);transform:translateY(6px)}
+.lbl b{display:block;font:600 21px/1.1 "Cormorant Garamond",serif}
+.lbl small{font:italic 15px "EB Garamond",serif;color:var(--rose)}
+/* signal */
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.seg button{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:rgba(246,241,228,.7);font-size:18px;cursor:none;transition:all .25s}
+.seg button[aria-pressed=true]{background:var(--wine);color:#f4ecdb;border-color:var(--wine)}
+.seg button:hover{border-color:var(--rose)}
+/* rows */
+.rows{width:min(700px,100%)}
+.rowi{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);transition:padding .35s,background .35s}
+.rowi:last-child{border-bottom:1px solid var(--line)}
+.rowi:hover{padding-left:14px;background:rgba(246,241,228,.5)}
+.rowi h3{font:600 clamp(26px,2.5vw,36px)/1.1 "Cormorant Garamond",serif;margin:0 0 4px}
+.rowi p{margin:0;color:var(--dim)}
+.rowi .arrow{font-size:22px;color:var(--gold);transition:transform .3s}.rowi:hover .arrow{transform:translateX(6px);color:var(--rose)}
+/* research — velvet envelope card */
+#research .pad{justify-content:center}
+.stage{perspective:1400px;align-self:flex-start}
+.screen{width:min(740px,92vw);padding:14px;border-radius:10px;background:linear-gradient(145deg,#f6f1e4,#e3d8bd);box-shadow:0 40px 90px rgba(70,40,30,.28),inset 0 0 0 1px rgba(168,135,63,.5);transform:rotateY(10deg) rotateX(5deg);transition:transform .2s ease-out}
+.glass{position:relative;border-radius:6px;padding:clamp(26px,3.2vw,44px);background:radial-gradient(120% 90% at 20% 0%,#7b2b36,#4b1520 70%);color:#f4ecdb;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(214,180,110,.55),inset 0 0 0 7px rgba(75,21,32,1),inset 0 0 0 8px rgba(214,180,110,.35)}
+.glass .mono{color:#d9bc7c}
+.glass h3{font:600 clamp(28px,3vw,42px)/1.08 "Cormorant Garamond",serif;margin:14px 0 14px}
+.glass .auth{font-size:19px;color:#ead9c4;margin:0 0 24px}
+.glass .auth b{color:#ffd5c6;font-weight:500}
+.readbtn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:#f4ecdb;color:var(--wine);font-size:19px;font-weight:500;transition:transform .25s,background .25s}
+.readbtn:hover{transform:translateY(-2px);background:#fff}
+.rec{position:absolute;top:16px;right:20px;font:400 30px/1 "Pinyon Script",cursive;color:#d9bc7c}
+/* interests */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(840px,100%);align-self:flex-end;border-top:1px solid var(--line);border-left:1px solid var(--line);background:rgba(246,241,228,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.grid div{min-height:170px;padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:background .3s}
+.grid div:hover{background:rgba(250,246,236,.95)}
+.grid h3{font:600 27px/1.1 "Cormorant Garamond",serif;margin:0}
+.grid p{margin:6px 0 0;font-size:18px;color:var(--dim)}
+/* toolkit */
+#toolkit .pad{justify-content:center}
+.marq{margin:0 calc(-1*max(4vw,18px));transform:rotate(-3deg);overflow:hidden;padding:10px 0;background:rgba(246,241,228,.7);border-block:1px solid rgba(168,135,63,.4)}
+.track{display:flex;width:max-content;animation:mq 36s linear infinite}
+.track span{font:600 clamp(48px,7vw,108px)/1.15 "Cormorant Garamond",serif;text-transform:uppercase;padding:0 .35em;white-space:nowrap}
+.track span:nth-child(even){font-family:"Pinyon Script",cursive;font-weight:400;text-transform:none;color:var(--rose)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* contact */
+.big{font-size:clamp(76px,14vw,230px)}
+.clinks{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.clinks a{font:600 clamp(26px,2.6vw,36px) "Cormorant Garamond",serif;display:inline-flex;gap:10px;align-items:center;min-height:48px}
+.clinks a:hover{color:var(--rose)}
+.end{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media(max-width:900px){
+ nav .links{display:none}
+ .n1{top:14vh}.n2{top:auto;bottom:36vh}
+ .hinfo{bottom:5vh}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .screen{transform:none}
+ .clinks{align-items:flex-start}
+ .pad{padding-top:44vh}
+ #research .pad,#toolkit .pad{padding-top:130px}
+ .bar{display:none}
+}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.grid div{min-height:0}.lbl div{padding:6px 10px}.lbl b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.w>span,.fade{transform:none;opacity:1;transition:none}.track,.beams{animation:none}}
+</style>
+</head>
+<body>
+<div class="haze" aria-hidden="true"></div><div class="beams" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cur" aria-hidden="true"></div><div class="cdot" aria-hidden="true"></div>
+
+<nav>
+  <a class="logo" href="#hero">Shristi<span>.</span></a>
+  <div class="links"><a href="#anatomy">Teardown</a><a href="#building">Work</a><a href="#research">Research</a><a href="#fields">Interests</a><a href="#contact">Contact</a></div>
+  <a class="pill" href="Shristi_Sahani_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+</nav>
+
+<main>
+<section id="hero" class="on">
+  <h1 class="disp n1"><span class="w"><span>Shristi</span></span></h1>
+  <p class="disp n2" aria-hidden="true"><span class="co"><span class="w"><span>Sahani</span></span></span></p>
+  <div class="hinfo fade">
+    <b>Electrical &amp; Computer Science Engineering</b>
+    <p>Vellore Institute of Technology, India · Co-author in <i>Scientific Reports</i></p>
+    <div class="tags"><span>Embedded systems</span><span>Electronic hardware</span><span>Instrumentation</span><span>Robotics</span></div>
+  </div>
+</section>
+
+<section id="anatomy">
+  <div class="sticky">
+    <h2 class="disp">Anatomy of<br>a <span class="co">Bearing</span></h2>
+    <div id="labels"></div>
+    <p class="cap" id="cap">Five parts. One machine.</p>
+    <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+  </div>
+</section>
+
+<section id="signal"><div class="pad">
+  <h2 class="disp">A machine<br>whispers <span class="co">Before<br>it fails</span></h2>
+  <div class="fade">
+    <p class="lead">This is a live vibration signal. Pick a condition, or move your cursor to strike it.</p>
+    <div class="seg" role="group" aria-label="Bearing condition">
+      <button data-m="0" aria-pressed="true">Healthy</button>
+      <button data-m="1" aria-pressed="false">Outer-race fault</button>
+      <button data-m="2" aria-pressed="false">Inner-race fault</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="building"><div class="pad">
+  <h2 class="disp">What I'm<br><span class="co">Building</span></h2>
+  <div class="rows fade">
+    <div class="rowi"><span class="mono dim">01</span><div><h3>Embedded systems prototype</h3><p>Hardware and firmware for a practical industrial problem. In progress.</p></div><span class="arrow">→</span></div>
+    <div class="rowi"><span class="mono dim">02</span><div><h3>Cascaded LLC converter for EV charging</h3><p>200 W prototype · 91% efficiency</p></div><span class="arrow">→</span></div>
+    <div class="rowi"><span class="mono dim">03</span><div><h3>Research Intern, CSIR-CSIO</h3><p>Power electronics and converter design</p></div><span class="arrow">→</span></div>
+  </div>
+</div></section>
+
+<section id="research"><div class="pad">
+  <h2 class="disp">Published <span class="co">Research</span></h2>
+  <div class="stage fade">
+    <div class="screen" id="screen">
+      <div class="glass">
+        <div class="rec">Published</div>
+        <span class="mono">Scientific Reports · Nature Portfolio</span>
+        <h3>Attention specialized multi-view vision transformer for physics interpretable rolling element bearing fault diagnosis</h3>
+        <p class="auth">Pratyush Vishal, <b>Shristi Sahani</b>, Narendiranath Babu T.</p>
+        <a class="readbtn" href="https://doi.org/10.1038/s41598-026-77398-5" target="_blank" rel="noopener">Read the paper ↗</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="fields"><div class="pad">
+  <h2 class="disp">Fields I'm<br><span class="co">Exploring</span></h2>
+  <div class="grid fade">
+    <div><span class="mono dim">01</span><div><h3>Embedded systems</h3><p>Firmware close to the metal</p></div></div>
+    <div><span class="mono dim">02</span><div><h3>Electronic hardware</h3><p>Design, build, measure</p></div></div>
+    <div><span class="mono dim">03</span><div><h3>Instrumentation</h3><p>Sensing you can trust</p></div></div>
+    <div><span class="mono dim">04</span><div><h3>Robotics</h3><p>Control meets motion</p></div></div>
+    <div><span class="mono dim">05</span><div><h3>Electrical engineering</h3><p>Power, machines, control</p></div></div>
+    <div><span class="mono dim">06</span><div><h3>Research &amp; testing</h3><p>Experiments that prove it</p></div></div>
+  </div>
+</div></section>
+
+<section id="toolkit"><div class="pad">
+  <h2 class="disp">Toolkit</h2>
+  <div class="marq" aria-label="MATLAB, Simulink, PLECS, Python, C, power system analysis, microcontroller programming, signal processing, control systems"><div class="track" id="track"></div></div>
+  <p class="lead fade">Grounded in power system analysis, microcontroller programming and signal processing.</p>
+</div></section>
+
+<section id="beyond"><div class="pad">
+  <h2 class="disp">Beyond<br>the <span class="co">Lab</span></h2>
+  <div class="rows fade">
+    <div class="rowi"><span class="mono dim">01</span><div><h3>Design Head, Veritas</h3><p>The philosophy club of VIT</p></div><span class="arrow">→</span></div>
+    <div class="rowi"><span class="mono dim">02</span><div><h3>Core Member, VIT Stellar</h3><p>Model rocket and telescope workshops · astronomy writing</p></div><span class="arrow">→</span></div>
+    <div class="rowi"><span class="mono dim">03</span><div><h3>Student Representative</h3><p>Electrical &amp; Computer Science, 2025–26</p></div><span class="arrow">→</span></div>
+    <div class="rowi"><span class="mono dim">04</span><div><h3>9.09 CGPA</h3><p>Curious about quantum, plasma and astrophysics</p></div><span class="arrow">→</span></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="pad">
+  <span></span>
+  <div class="end">
+    <h2 class="disp big"><span class="w"><span>Say</span></span><br><span class="co"><span class="w"><span>Hello</span></span></span></h2>
+    <div class="clinks fade">
+      <a href="mailto:shristisahani29@gmail.com">shristisahani29@gmail.com ↗</a>
+      <a href="https://linkedin.com/in/shristi-sahani" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="Shristi_Sahani_CV.pdf" target="_blank" rel="noopener">Curriculum vitae ↗</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mode = 0, clock = 0, mx = 99, my = 0, px = -100, py = -100;
+
+/* word split for headings */
+document.querySelectorAll('h2.disp').forEach(h => {
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3 && c.textContent.trim()) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) { f.append(t); return; } const w = document.createElement('span'); w.className = 'w'; const i = document.createElement('span'); i.textContent = t; w.append(i); f.append(w); });
+      c.replaceWith(f);
+    } else if (c.nodeType === 1 && !c.classList.contains('w')) walk(c);
+  });
+  walk(h);
+  h.querySelectorAll('.w>span').forEach((s,k) => s.style.transitionDelay = (k*.06)+'s');
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.target.id !== 'hero' && e.target.id !== 'anatomy') e.target.classList.toggle('on', e.isIntersecting); }), {threshold:.2});
+document.querySelectorAll('main section').forEach(s => io.observe(s));
+document.getElementById('anatomy').classList.add('on');
+
+/* marquee */
+const tools = ['MATLAB','Simulink','PLECS','Python','C','Power systems','Microcontrollers','Signal processing','Control'];
+const half = tools.map(t => `<span>${t}</span>`).join('');
+document.getElementById('track').innerHTML = half + half;
+
+/* cursor */
+const cur = document.querySelector('.cur'), cdot = document.querySelector('.cdot');
+let cx = -100, cy = -100;
+addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; cdot.style.transform = `translate(${px}px,${py}px)`; mx = px/innerWidth*2-1; my = -(py/innerHeight*2-1); });
+document.addEventListener('pointerleave', () => { mx = 99; });
+document.querySelectorAll('a,button,.rowi,.grid div').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+
+/* tilting paper screen */
+const scr = document.getElementById('screen');
+addEventListener('pointermove', e => {
+  if (innerWidth < 900) return;
+  const r = scr.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width/2)) / innerWidth, dy = (e.clientY - (r.top + r.height/2)) / innerHeight;
+  scr.style.transform = `rotateY(${10 + dx*16}deg) rotateX(${5 - dy*12}deg)`;
+});
+
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  mode = +b.dataset.m;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+
+/* teardown labels */
+const parts = [['Shaft','fr · shaft speed',2,.62],['Inner race','BPFI',1,1.42],['Rolling elements','BSF',0,2.14],['Cage','FTF',-1,1.85],['Outer race','BPFO',-2,2.64]];
+const lblBox = document.getElementById('labels');
+lblBox.innerHTML = parts.map(([n,t],k) => `<div class="lbl${k%2?' dn':''}" style="--h:${[70,60,120,110,70][k]}px"><div><b>${n}</b><small>${t}</small></div></div>`).join('');
+const lbls = [...lblBox.children];
+const caps = ['Five parts. One machine.','Each part fails with its own rhythm.','My research teaches a vision transformer to hear which one.'];
+const anH = document.querySelector('.sticky h2'), capEl = document.getElementById('cap'), barEl = document.getElementById('barfill');
+let capNow = 0;
+
+function world(){
+  const cv = document.getElementById('gl');
+  const mobile = innerWidth < 700;
+  const N = mobile ? 16000 : 42000;
+  const R = new THREE.WebGLRenderer({canvas:cv, antialias:false, alpha:true});
+  const PR = Math.min(devicePixelRatio || 1, 2);
+  R.setPixelRatio(PR);
+  const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(40, 1, .1, 100);
+  C.position.z = 9;
+  const rnd = Math.random, ru = (a,b) => a + rnd()*(b-a), TAU = Math.PI*2, NS = 8;
+  const shapes = Array.from({length:NS}, () => new Float32Array(N*3));
+  const pa = new Float32Array(N), ly = new Float32Array(N), rr = new Float32Array(N);
+  for (let i=0;i<N;i++) rr[i] = rnd();
+  const set = (k,i,x,y,z) => { shapes[k][i*3]=x; shapes[k][i*3+1]=y; shapes[k][i*3+2]=z; };
+  const sph = (r,vol) => { const z=ru(-1,1), a=rnd()*TAU, s=Math.sqrt(1-z*z), q = vol ? r*Math.cbrt(rnd()) : r; return [q*s*Math.cos(a), q*s*Math.sin(a), q*z]; };
+  const tor = (Rr,r,sq) => { const u=rnd()*TAU, v=rnd()*TAU, q=r*Math.sqrt(rnd()); return [(Rr+q*Math.cos(v))*Math.cos(u),(Rr+q*Math.cos(v))*Math.sin(u),q*sq*Math.sin(v)]; };
+  const rect = (w,h) => { const P=2*(w+h); let t=rnd()*P; if(t<w) return [-w/2+t,h/2]; if(t<w+h) return [w/2,h/2-(t-w)]; if(t<2*w+h) return [w/2-(t-w-h),-h/2]; return [-w/2,-h/2+(t-2*w-h)]; };
+
+  for (let i=0;i<N;i++){
+    const f = i/N; let p;
+    /* 0 bearing — layers: shaft +2, inner +1, balls 0, cage -1, outer -2 */
+    if (f < .28){ p=tor(2.3,.34,1.3); set(0,i,...p); ly[i]=-2; }
+    else if (f < .46){ p=tor(1.15,.27,1.3); set(0,i,...p); pa[i]=1; ly[i]=1; }
+    else if (f < .78){ const b=Math.floor(rnd()*9), a=b/9*TAU; p=sph(.42,true); set(0,i,Math.cos(a)*1.72+p[0],Math.sin(a)*1.72+p[1],p[2]); pa[i]=2; ly[i]=0; }
+    else if (f < .9){ if (rnd()<.65){ const a=rnd()*TAU; set(0,i,1.72*Math.cos(a)+ru(-.04,.04),1.72*Math.sin(a)+ru(-.04,.04),(rnd()<.5?-.34:.34)+ru(-.03,.03)); } else { const a=(Math.floor(rnd()*9)+.5)/9*TAU; set(0,i,1.72*Math.cos(a)+ru(-.05,.05),1.72*Math.sin(a)+ru(-.05,.05),ru(-.34,.34)); } pa[i]=2; ly[i]=-1; }
+    else { const a=rnd()*TAU, q=.6*Math.sqrt(rnd()); set(0,i,q*Math.cos(a),q*Math.sin(a),ru(-1.6,1.6)); pa[i]=1; ly[i]=2; }
+    /* 1 wave */
+    set(1,i,ru(-6.5,6.5),ru(-.07,.07),ru(-1.6,1.6));
+    /* 2 transformer */
+    if (f < .38){ const [x,y]=rect(3.4,2.6); set(2,i,x+ru(-.24,.24),y+ru(-.24,.24),ru(-.3,.3)); }
+    else if (f < .92){ const side=f<.65?-1:1, t=rnd(), a=t*12*TAU, r=.58+ru(-.09,.09); set(2,i,side*1.7+r*Math.cos(a),-1.0+2*t+ru(-.05,.05),r*Math.sin(a)); }
+    else { const [x,y]=rect(2.2,1.5); set(2,i,x*.6+ru(-.03,.03),y*.6+ru(-.03,.03),ru(-.05,.05)); }
+    /* 3 helix */
+    if (f < .7){ const x=ru(-6,6), ph=x*1.1+(rnd()<.5?0:Math.PI), r=1.05+ru(-.13,.13); set(3,i,x,r*Math.cos(ph)+ru(-.06,.06),r*Math.sin(ph)+ru(-.06,.06)); }
+    else { const k=Math.round(ru(-6,6)/.34)*.34, ph=k*1.1, t=ru(-1,1); set(3,i,k+ru(-.03,.03),t*Math.cos(ph),t*Math.sin(ph)); }
+    /* 4 chip */
+    if (f < .22){ set(4,i,ru(-1.2,1.2),ru(-1.2,1.2),ru(.05,.35)); }
+    else if (f < .34){ const g=.06; set(4,i,Math.round(ru(-.55,.55)/g)*g,Math.round(ru(-.55,.55)/g)*g,.42); }
+    else if (f < .46){ const side=Math.floor(rnd()*4), k=Math.floor(rnd()*10), al=-1.05+k*.233, out=ru(1.2,1.5); const q=[[out,al],[-out,al],[al,out],[al,-out]][side]; set(4,i,q[0]+ru(-.04,.04),q[1]+ru(-.04,.04),ru(.05,.15)); }
+    else if (f < .8){ const side=Math.floor(rnd()*4), k=Math.floor(rnd()*10), al=-1.05+k*.233, bend=(k%3-1)*.55, t=rnd(); let a,b; if(t<.5){a=1.5+t*2.2;b=al}else{a=2.6+(t-.5)*1.5;b=al+bend*(t-.5)*2} const q=[[a,b],[-a,b],[b,a],[b,-a]][side]; set(4,i,q[0],q[1]+ru(-.02,.02),ru(-.02,.02)); }
+    else { set(4,i,ru(-3.3,3.3),ru(-3.3,3.3),ru(-.12,-.05)); }
+    /* 5 gear */
+    { const T=14, a=rnd()*TAU, ro=2+(((a*T/TAU)%1)<.5?.4:0);
+      if (f<.75){ const r=Math.sqrt(ru(1,ro*ro)); set(5,i,r*Math.cos(a),r*Math.sin(a),ru(-.28,.28)); }
+      else if (f<.88){ const r=ru(.3,.55); set(5,i,r*Math.cos(a),r*Math.sin(a),ru(-.45,.45)); }
+      else { const s=Math.floor(rnd()*5)/5*TAU, r=ru(.55,1), w=ru(-.1,.1); set(5,i,r*Math.cos(s)-w*Math.sin(s),r*Math.sin(s)+w*Math.cos(s),ru(-.2,.2)); } }
+    /* 6 ringed planet */
+    if (f < .5){ p=sph(1.3,false); const k=1-rnd()*.12; set(6,i,p[0]*k,p[1]*k,p[2]*k); }
+    else if (f < .9){ let r=ru(1.8,2.9); if (r>2.25&&r<2.37) r+=.15; const a=rnd()*TAU, x=r*Math.cos(a), z=r*Math.sin(a), y=ru(-.03,.03); set(6,i,x,y*Math.cos(.4)-z*Math.sin(.4),y*Math.sin(.4)+z*Math.cos(.4)); }
+    else { p=sph(ru(3.3,4.8),false); set(6,i,...p); }
+    /* 7 dust sweep */
+    { const x=ru(-8,8), core=1.1*Math.sin(x*.42)+.5*Math.sin(x*.95+1), spread=(.15+.55*Math.abs(Math.sin(x*.3+.5)))*Math.pow(rnd(),1.6)*(rnd()<.5?-1:1); set(7,i,x,core+spread,ru(-1.2,1.2)*Math.abs(spread)+ru(-.2,.2)); }
+  }
+
+  const G = new THREE.BufferGeometry();
+  G.setAttribute('position', new THREE.BufferAttribute(shapes[0],3));
+  shapes.forEach((s,k) => G.setAttribute('s'+k, new THREE.BufferAttribute(s,3)));
+  G.setAttribute('pa', new THREE.BufferAttribute(pa,1));
+  G.setAttribute('ly', new THREE.BufferAttribute(ly,1));
+  G.setAttribute('rnd', new THREE.BufferAttribute(rr,1));
+
+  const pal = [['#6f8a62','#c25a4e'],['#5e8a80','#7f9fb8'],['#c25a4e','#b08a3a'],['#6f8a62','#d38b8b'],['#5f7046','#b08a3a'],['#7f9fb8','#c25a4e'],['#b08a3a','#5e8a80'],['#d38b8b','#6f8a62']];
+  const col = h => new THREE.Color(h);
+  const U = {uTime:{value:0},uMix:{value:0},uFrom:{value:0},uTo:{value:0},uMode:{value:0},uStrike:{value:-10},uIntro:{value:RM?0:1},uExp:{value:0},uSize:{value:mobile?2.4:1.9},uPR:{value:PR},
+    uMouse:{value:new THREE.Vector2(99,99)},
+    uA1:{value:col(pal[0][0])},uA2:{value:col(pal[0][1])},uB1:{value:col(pal[0][0])},uB2:{value:col(pal[0][1])},uDeep:{value:col('#5a1a24')}};
+  const M = new THREE.ShaderMaterial({uniforms:U, transparent:true, depthWrite:false,
+    vertexShader:`
+uniform float uTime,uMix,uMode,uStrike,uSize,uPR,uIntro,uExp;uniform int uFrom,uTo;uniform vec2 uMouse;
+uniform vec3 uA1,uA2,uB1,uB2,uDeep;
+attribute vec3 s0,s1,s2,s3,s4,s5,s6,s7;attribute float pa,ly,rnd;
+varying vec3 vCol;varying float vA,vSp;
+vec3 rz(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z);}
+vec3 rx(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
+float sig(float x,float z){
+  float ph=x*1.1-uTime*1.6;
+  float y=.06*(sin(ph*9.)+sin(ph*13.+z*3.)+sin(ph*21.+1.))+.16*sin(ph*1.3+z);
+  if(uMode>.5){float per=uMode<1.5?1.3:1.0;float k=floor(ph/per);float dt=ph-k*per;float a=uMode<1.5?1.:.5+.5*sin(k*1.7);y+=1.2*a*exp(-dt*3.5)*sin(dt*28.);}
+  float st=uTime-uStrike;if(st>0.&&st<2.5)y+=.9*exp(-st*2.)*sin(st*26.-x*2.5)*exp(-x*x*.08);
+  return y*(1.-.3*z*z);
+}
+vec3 shp(int i){
+  if(i==0){float a=pa>1.5?uTime*.65:(pa>.5?uTime*1.6:0.);return rz(s0,a)+vec3(0.,0.,ly*uExp*1.65);}
+  if(i==1)return vec3(s1.x,s1.y+sig(s1.x,s1.z),s1.z);
+  if(i==2)return s2;if(i==3)return rx(s3,uTime*.5);if(i==4)return s4;
+  if(i==5)return rz(s5,uTime*.3);
+  if(i==6)return rz(s6,uTime*.05);
+  return s7+vec3(0.,.35*sin(s7.x*.7+uTime*.8)+.12*sin(s7.x*2.1-uTime),0.);
+}
+void main(){
+  vec3 p=mix(shp(uFrom),shp(uTo),uMix);
+  float tr=sin(uMix*3.14159);
+  vec3 flow=vec3(sin(rnd*40.+uTime*.7+p.y)*1.6+2.2*(rnd-.5),cos(rnd*31.+uTime*.6+p.x)*.9,sin(rnd*17.+uTime*.5)*1.2);
+  p+=(tr*tr+uIntro*3.)*flow;
+  vec4 w=modelMatrix*vec4(p,1.);
+  vec2 d=w.xy-uMouse;float l=length(d);
+  w.xy+=d/(l+.001)*.75*exp(-l*l*1.4);
+  vec4 mv=viewMatrix*w;gl_Position=projectionMatrix*mv;
+  vSp=pow(max(0.,sin(uTime*2.2+rnd*230.)),60.);
+  gl_PointSize=min(uSize*uPR*(.6+rnd*.8)*(9./max(-mv.z,.3))*(1.+vSp*1.8),48.*uPR);
+  vec3 a1=mix(uA1,uB1,uMix),a2=mix(uA2,uB2,uMix);
+  float q=fract(rnd*7.31);
+  vCol=q<.48?a1:(q<.88?a2:uDeep);
+  float fog=clamp((-mv.z-6.)/6.,0.,1.);
+  float near=smoothstep(.4,2.5,-mv.z);
+  vA=mix(.95,.4,fog)*near*(1.-.3*tr)*(1.-.6*uIntro);
+}`,
+    fragmentShader:`
+varying vec3 vCol;varying float vA,vSp;
+void main(){vec2 c=gl_PointCoord*2.-1.;float r2=dot(c,c);if(r2>1.)discard;
+vec3 n=vec3(c.x,-c.y,sqrt(1.-r2));float l=max(dot(n,normalize(vec3(-.4,.6,.7))),0.);
+vec3 col=vCol*(.6+.55*l)+vec3(1.)*pow(l,20.)*.55+vSp*vec3(.35,.3,.25);
+gl_FragColor=vec4(col,vA*smoothstep(1.,.55,r2));}`});
+  const Pts = new THREE.Points(G, M); Pts.frustumCulled = false;
+  const grp = new THREE.Group(); grp.add(Pts); S.add(grp);
+
+  let W=1,H=1;
+  function resize(){ W=innerWidth; H=innerHeight; R.setSize(W,H,false); C.aspect=W/H; C.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+
+  /* poses: x,y,z,rx,ry,scale */
+  const POSE = {
+    hero:[1.1,-.2,0,-.25,.35,1.0], aStart:[0,-.2,0,-.3,.5,.95],
+    signal:[0,.3,0,.45,0,1], building:[2.6,.1,0,-.25,.5,.9], research:[.5,1.6,-1,.15,-.2,.9],
+    fields:[-3,-.4,0,-.55,.3,.7], toolkit:[0,0,-.5,-.35,.4,1], beyond:[2.8,.2,0,.25,.3,.9], contact:[0,.6,0,.1,0,1]
+  };
+  const shapeOf = {hero:0,signal:1,building:2,research:3,fields:4,toolkit:5,beyond:6,contact:7};
+  const lerp=(a,b,t)=>a+(b-a)*t, ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+  const lp=(A,B,t)=>A.map((v,k)=>lerp(v,B[k],t));
+  const anat = document.getElementById('anatomy');
+  function anatomyPose(p){
+    const turn = ss(0,.1,p), straight = ss(.7,.84,p);
+    const rx = lerp(lerp(-.3,-.42,turn),0,straight), ry = lerp(lerp(.5,1.0,turn),0,straight);
+    const z = ss(.78,1,p)*8.7, s = lerp(.95,.85,turn) + straight*.1;
+    const exp = ss(.1,.32,p)*(1-ss(.58,.72,p));
+    return {pose:[.35,-.05,z,rx,ry,s], exp};
+  }
+  function stops(){
+    const out = [], H2 = innerHeight/2;
+    for (const s of document.querySelectorAll('main section')){
+      const top = s.offsetTop;
+      if (s.id === 'anatomy'){ out.push({id:'aStart',shape:0,y:top,pin:'start'}); out.push({id:'aEnd',shape:0,y:top+s.offsetHeight-innerHeight,pin:'end'}); }
+      else out.push({id:s.id,shape:shapeOf[s.id],y:Math.max(0,top+s.offsetHeight/2-H2)});
+    }
+    return out;
+  }
+  let ST = stops(); addEventListener('resize', () => ST = stops()); addEventListener('load', () => ST = stops());
+  const poseAt = st => st.pin ? anatomyPose(st.pin==='start'?0:1).pose : POSE[st.id];
+
+  let sx=0,sy=0,lastStrike=0,lastY=-1,last=performance.now();
+  const v3 = new THREE.Vector3();
+  function frame(now){
+    const dt = Math.min(.05,(now-last)/1000); last = now;
+    if (!RM) clock += dt;
+    U.uIntro.value = RM ? 0 : Math.max(0, 1 - clock/2.4) ** 2;
+    U.uTime.value = clock; U.uMode.value = mode;
+    const y = scrollY;
+    let k = ST.length-2, frac = 1;
+    if (y <= ST[0].y){ k = 0; frac = 0; }
+    else for (let i=0;i<ST.length-1;i++){ if (y < ST[i+1].y){ k=i; frac=(y-ST[i].y)/Math.max(1,ST[i+1].y-ST[i].y); break; } }
+    const A = ST[k], B = ST[k+1];
+    let pose, exp = 0, m;
+    if (A.pin==='start' && B.pin==='end'){
+      const r = anatomyPose(frac); pose = r.pose; exp = r.exp; m = 0;
+      barEl.style.width = (frac*100)+'%'; anH.style.opacity = 1 - exp*.85;
+      const ci = frac < .22 ? 0 : frac < .6 ? 1 : 2;
+      if (ci !== capNow){ capNow = ci; capEl.style.opacity = 0; setTimeout(()=>{ capEl.textContent = caps[ci]; capEl.style.opacity = 1; }, 250); }
+    } else {
+      m = A.shape === B.shape ? ss(0,1,frac) : ss(.25,.75,frac);
+      pose = lp(poseAt(A), poseAt(B), m);
+    }
+    U.uFrom.value = A.shape; U.uTo.value = B.shape; U.uMix.value = A.shape===B.shape ? 0 : m; U.uExp.value = exp;
+    const ma = A.shape===B.shape ? 0 : m;
+    U.uA1.value.set(pal[A.shape][0]); U.uA2.value.set(pal[A.shape][1]); U.uB1.value.set(pal[B.shape][0]); U.uB2.value.set(pal[B.shape][1]);
+    if (A.shape===B.shape){ U.uB1.value.set(pal[A.shape][0]); U.uB2.value.set(pal[A.shape][1]); }
+    const active = ma < .5 ? A.id : B.id;
+    if (active==='signal' && Math.abs(mx-sx)+Math.abs(my-sy)>.08 && clock-lastStrike>.7){ U.uStrike.value=clock; lastStrike=clock; }
+
+    const narrow = W < 900, inPin = A.pin==='start' && B.pin==='end';
+    const tmx = mx>50?0:mx, tmy = mx>50?0:my;
+    sx += (tmx-sx)*.05; sy += (tmy-sy)*.05;
+    let [x,yy,z,rx,ry,sc] = pose;
+    if (narrow){ x = 0; sc *= .62; if (!inPin) yy += 1.6; }
+    grp.position.set(x, yy, z); grp.scale.setScalar(sc);
+    const wob = inPin ? .4 : 1;
+    grp.rotation.set(rx - sy*.25*wob + Math.sin(clock*.3)*.05*wob, ry + sx*.35*wob + Math.sin(clock*.2)*.12*wob, 0);
+    grp.updateMatrixWorld();
+
+    /* labels */
+    const lv = inPin ? ss(.55,.9,exp) : 0;
+    parts.forEach(([n,t,L,r],i) => {
+      const el = lbls[i];
+      if (lv <= .01){ el.style.opacity = 0; return; }
+      v3.set(0, i%2 ? -r : r, L*exp*1.65).applyMatrix4(grp.matrixWorld).project(C);
+      el.style.transform = `translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px)`;
+      el.style.opacity = lv;
+    });
+
+    const hh = Math.tan(20*Math.PI/180)*9, hw = hh*C.aspect;
+    U.uMouse.value.set(mx>50||inPin?99:mx*hw, mx>50||inPin?99:my*hh);
+    cx += (px-cx)*.18; cy += (py-cy)*.18; cur.style.transform = `translate(${cx}px,${cy}px)`;
+    R.render(S,C);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+if (window.THREE) world(); else addEventListener('load', world);
+}
+</script>
+</body>
+</html>
