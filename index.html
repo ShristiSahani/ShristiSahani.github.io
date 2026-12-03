@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shristi Sahani — Engineer</title>
+<meta name="description" content="Shristi Sahani — Electrical & Computer Science Engineering, VIT. Embedded systems, power electronics, instrumentation and signal processing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, archival, curious — a lab notebook kept by someone who also designs posters.
+   IDEA: a museum programme for an exhibition called "Listening to Machines".
+   PICTURE: a rolling-element bearing drawn in floating dust, spinning in 3D; a live vibration trace below.
+   COLOUR and TYPE: soot black, bone cream, lotus-sage accent; Instrument Serif italic display, Plex Mono captions, Inter body.
+   LAYOUT: exhibition poster hero, statement, signal band, research plates, field cards, a cream Veritas leaf, colophon. */
+:root{color-scheme:dark;--bg:#121110;--bg2:#1a1917;--ink:#e9e2d0;--dim:#a39c8b;--line:#3a3732;--sage:#9fb07f;--paper:#e6dfcc;--pink:#d99a8f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,120px) 0}
+.rule{border-top:1px solid var(--line)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;background:linear-gradient(#121110ee,#12111000)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Instrument Serif",serif;font-size:22px}
+.logo i{width:22px;height:22px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-family:"IBM Plex Mono",monospace}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--dim)}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;background:var(--paper);color:#151412;text-decoration:none;border:0;cursor:pointer;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+#bearing{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#bearing:active{cursor:grabbing}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 62% 42%,#2b2a24 0,transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;width:100%;padding-bottom:clamp(36px,6vw,72px);pointer-events:none}
+.hero .wrap *{pointer-events:auto}
+.hmeta{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--dim);margin-bottom:28px}
+.hmeta p{margin:0;max-width:300px}
+h1{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(58px,11vw,168px);line-height:.88;margin:0;letter-spacing:-.01em;text-transform:uppercase}
+.hfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px}
+.hfoot .who{font-size:18px;max-width:460px}
+.hfoot .who b{font-weight:500}
+.hint{color:var(--dim)}
+/* statement */
+.state{font-family:"IBM Plex Mono",monospace;text-transform:uppercase;font-size:clamp(17px,2vw,24px);line-height:1.45;margin:0;text-indent:min(22vw,260px);text-wrap:pretty}
+/* signal band */
+.sig{position:relative;height:clamp(220px,30vw,340px);margin-top:48px}
+#wave{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.sigbar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-top:18px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 14px;background:none;border:1px solid var(--line);color:var(--dim);cursor:pointer;font:12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
+.seg button[aria-pressed=true]{background:var(--ink);color:#151412;border-color:var(--ink)}
+.read{color:var(--dim)}.read b{color:var(--sage);font-weight:500}
+/* section heads */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;margin-bottom:48px;align-items:end}
+h2{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;margin:0;text-transform:uppercase}
+.sh p{margin:0;color:var(--dim);max-width:560px}
+h3{font:500 15px/1.35 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.03em;margin:14px 0 10px}
+/* research */
+.plates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.plate{border-top:1px solid var(--line);padding-top:16px}
+.plate p{color:var(--dim);font-size:15px;margin:0 0 10px}
+.plate .tag{color:var(--sage)}
+.fig{background:#0d0d0c;border:1px solid var(--line);aspect-ratio:3/4;position:relative;overflow:hidden}
+.fig svg,.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.figcap{color:var(--dim);margin-top:10px}
+.stats{display:flex;gap:28px;margin:16px 0}
+.stats div{font-family:"Instrument Serif",serif;font-size:44px;line-height:1}
+.stats small{display:block;font:12px "IBM Plex Mono",monospace;color:var(--dim);text-transform:uppercase;margin-top:6px}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;border-bottom:1px solid var(--line)}
+.lnk:hover{border-color:var(--ink)}
+.sch{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:center}
+.sch svg{width:100%;height:auto;display:block}
+/* fields scroller */
+.rowhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.arrows{display:flex;gap:6px}
+.arrows button{width:44px;height:44px;background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;font-size:18px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.card{flex:0 0 min(300px,78vw);scroll-snap-align:start}
+.card .pic{aspect-ratio:1;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;transition:background .4s}
+.card:hover .pic{background:#22211e}
+.card .pic svg{width:72%;height:72%}
+.card p{color:var(--dim);font-size:15px;margin:0}
+/* toolkit */
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kit>div{background:var(--bg);padding:24px}
+.kit ul{list-style:none;margin:0;padding:0}
+.kit li{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
+.kit li:last-child{border:0}.kit li span{color:var(--dim)}
+/* veritas */
+.ver{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.leaf{background:var(--paper);color:#2a2824;padding:clamp(28px,4vw,56px);position:relative}
+.leaf .mono{font-size:12px}
+.leaf .big{font:500 clamp(17px,1.9vw,23px)/1.3 "IBM Plex Mono",monospace;text-transform:uppercase;margin:24px 0}
+.leaf .sig2{font-family:"Instrument Serif",serif;font-style:italic;font-size:28px}
+.eyebox{background:#0d0d0c;position:relative;min-height:440px;overflow:hidden}
+.eyebox svg{position:absolute;inset:0;width:100%;height:100%}
+.stamp{position:absolute;right:20px;bottom:18px;color:var(--paper);font:12px "IBM Plex Mono",monospace;text-transform:uppercase}
+/* beyond */
+.beyond{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}
+.beyond div{border-top:1px solid var(--line);padding-top:14px}
+.beyond p{color:var(--dim);font-size:15px;margin:0}
+/* contact */
+.contact h2{font-size:clamp(48px,9vw,128px);line-height:.9}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:48px}
+.clist a{display:block;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;overflow-wrap:anywhere}
+.clist a:hover .serif{color:var(--sage)}
+.clist .serif{font-size:26px;display:block;transition:color .3s}
+footer{color:var(--dim);padding:28px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){nav ul{display:none}.plates,.sch,.sh,.ver{grid-template-columns:minmax(0,1fr)}.fig{aspect-ratio:4/3}.state{text-indent:0}}
+@media(max-width:600px){.hmeta p:last-child{display:none}.stats div{font-size:36px}nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>SS</i>Shristi Sahani</a>
+  <ul class="mono">
+    <li><a href="#signal">Signal</a></li><li><a href="#research">Research</a></li>
+    <li><a href="#fields">Fields</a></li><li><a href="#veritas">Veritas</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn" href="Shristi_Sahani_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="bearing" aria-label="Interactive 3D rolling-element bearing drawn in particles. Drag to rotate."></canvas>
+  <div class="wrap">
+    <div class="hmeta mono">
+      <p>An inquiry into how machines speak before they fail, and the hardware that listens.</p>
+      <p style="text-align:right">Electrical &amp; Computer Science<br>VIT Vellore · Year III<br>Open for summer 2027</p>
+    </div>
+    <h1>Listening<br>to Machines</h1>
+    <div class="hfoot">
+      <p class="who"><b>Shristi Sahani</b> builds power converters, embedded prototypes and the signal-processing that makes vibration legible.</p>
+      <span class="mono hint">Drag the bearing ⟲</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="signal"><div class="wrap">
+  <p class="state reveal">A bearing does not fail in silence. Weeks before, it whispers — a tick in the vibration, repeating at a frequency set by its own geometry. I study that whisper, and the circuits that catch it.</p>
+  <div class="sig reveal"><canvas id="wave" aria-label="Live simulated vibration signal. Move the pointer over it to strike the bearing."></canvas></div>
+  <div class="sigbar">
+    <div class="seg" role="group" aria-label="Bearing condition">
+      <button data-m="0" aria-pressed="true">Healthy</button>
+      <button data-m="1" aria-pressed="false">Outer-race fault</button>
+      <button data-m="2" aria-pressed="false">Inner-race fault</button>
+    </div>
+    <span class="mono read" id="readout">Condition <b>healthy</b> · noise floor only</span>
+  </div>
+  <p class="mono hint" style="margin-top:10px">Simulated signal · hover to strike · the 3D bearing above marks the same defect</p>
+</div></section>
+
+<section class="band rule" id="research"><div class="wrap">
+  <div class="sh reveal"><h2>Research</h2><p>Two threads that keep meeting: fault diagnosis that a physicist can trust, and power electronics that a prototype can prove.</p></div>
+  <div class="plates">
+    <article class="plate reveal">
+      <span class="mono tag">Published · Scientific Reports</span>
+      <h3>Physics-interpretable bearing fault diagnosis</h3>
+      <p>Co-author on a Nature Portfolio paper. A physics-guided, multi-view vision transformer that reads a vibration signal through complementary lenses — time–frequency maps and impulsive representations — so its decisions map back to real defect physics.</p>
+      <p>Built the signal-processing pipeline behind the diagnostic views and ran systematic ablations across operating conditions.</p>
+      <a class="lnk mono" href="https://doi.org/10.1038/s41598-026-77398-5" target="_blank" rel="noopener">Read the paper ↗</a>
+    </article>
+    <figure class="reveal" style="margin:0">
+      <div class="fig"><canvas id="spec" aria-label="Animated spectrogram"></canvas></div>
+      <figcaption class="mono figcap">Fig. 1 — time–frequency view, simulated</figcaption>
+    </figure>
+    <article class="plate reveal">
+      <span class="mono tag">Prototype · 200 W</span>
+      <h3>Cascaded LLC converter for EV charging</h3>
+      <p>A cascaded, isolated voltage-fed LLC converter with a switched inductor — designed for wide input range and high efficiency. Several state-of-the-art topologies simulated and compared first, then one built on the bench.</p>
+      <div class="stats"><div>200<small>Watts</small></div><div>91%<small>Efficiency</small></div></div>
+      <p>Ongoing. Simulated in MATLAB, Simulink and PLECS; validated experimentally.</p>
+    </article>
+  </div>
+  <div class="sch reveal">
+    <div class="plate">
+      <span class="mono tag">Jun 2026 — present</span>
+      <h3>Research Intern, CSIR-CSIO</h3>
+      <p>Central Scientific Instruments Organisation. Six months on power electronics and converter design — simulation, analysis and experimental validation of converter and VLSI-related systems.</p>
+    </div>
+    <svg viewBox="0 0 640 220" fill="none" stroke="#e9e2d0" stroke-width="1.3" font-family="IBM Plex Mono" font-size="11" aria-label="Simplified LLC resonant converter schematic">
+      <g stroke-opacity=".9">
+        <path d="M30 40V180M30 40H150M30 180H150"/><circle cx="30" cy="110" r="16"/><path d="M24 104h12M30 98v12M24 118h12"/>
+        <path d="M150 40V95M150 125V180"/><path d="M140 95h20M150 95l-8 14M150 125v-16"/><path d="M190 40V95M190 125V180"/><path d="M180 95h20M190 95l-8 14M190 125v-16"/>
+        <path d="M150 40h40M150 180h40M190 110h30"/>
+        <path d="M220 110c5-12 15-12 20 0s15 12 20 0 15-12 20 0"/><path d="M280 110h20M300 98v24M308 98v24M308 110h20"/>
+        <path d="M328 110V80M328 140V180H190"/><path d="M328 80c-12 5-12 15 0 20s-12 15 0 20-12 15 0 20"/>
+        <path d="M352 70c12 6 12 18 0 24s12 18 0 24-12 18 0 24-12 18 0 24" /><path d="M366 64v124M372 64v124"/>
+        <path d="M386 70c-12 6-12 18 0 24s-12 18 0 24 12 18 0 24-12 18 0 24"/>
+        <path d="M386 70h60M386 166h60M446 70v35M446 130v36"/><path d="M436 105h20l-10 14zM436 119h20"/>
+        <path d="M446 118h80M526 70v96M516 105h20M516 113h20M446 70h80M446 166h80"/>
+        <path d="M580 70v96M570 104l10-8 10 8M570 132l10 8 10-8" stroke-dasharray="3 4"/><path d="M526 70h54M526 166h54"/>
+      </g>
+      <g fill="#a39c8b" stroke="none">
+        <text x="12" y="210">V in</text><text x="152" y="210">Half-bridge</text><text x="238" y="94">Lr</text><text x="296" y="90">Cr</text>
+        <text x="302" y="160">Lm</text><text x="352" y="56">n : 1</text><text x="462" y="100">Rect.</text><text x="534" y="58">Co</text><text x="566" y="196">Load</text>
+      </g>
+      <circle cx="250" cy="110" r="3" fill="#9fb07f" stroke="none"><animateMotion dur="3s" repeatCount="indefinite" path="M-220 0H60V0H170"/></circle>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band rule" id="fields"><div class="wrap">
+  <div class="rowhead reveal">
+    <div><h2>Fields of Inquiry</h2><p class="mono hint" style="margin:12px 0 0">Seeking engineering &amp; industrial research internships · May–July 2027</p></div>
+    <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  </div>
+  <div class="track" id="track" tabindex="0"></div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+  <div class="sh reveal"><h2>Toolkit</h2><p>What I reach for, and what I've studied deeply enough to reason from first principles.</p></div>
+  <div class="kit reveal">
+    <div><h3>Software</h3><ul><li>MATLAB<span>analysis</span></li><li>Simulink<span>modelling</span></li><li>PLECS<span>power electronics</span></li><li>Python<span>signal / ML</span></li><li>C<span>firmware</span></li></ul></div>
+    <div><h3>Hardware &amp; lab</h3><ul><li>Converter prototyping<span>200 W build</span></li><li>Experimental validation<span>bench testing</span></li><li>Microcontroller programming<span>coursework</span></li><li>Vibration sensing<span>fault diagnosis</span></li></ul></div>
+    <div><h3>Foundations</h3><ul><li>Power system analysis</li><li>Signal processing</li><li>Control systems</li><li>Electronics &amp; semiconductors</li><li>System modelling</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band rule" id="veritas"><div class="wrap">
+  <div class="ver reveal">
+    <div class="leaf">
+      <div class="mono">[010] · Veritas — the philosophy club of VIT</div>
+      <p class="big">A circuit is an argument made in copper. Every node must agree with every other — or the truth arrives as smoke.</p>
+      <p>As <b>Design Head of Veritas</b>, I give philosophy a visual language: posters, identities and event worlds that make people stop and ask a question they didn't plan to ask. The same instinct runs through my engineering — clarity first, then beauty that earns its place.</p>
+      <p class="sig2">— design head, since the question first looked back.</p>
+    </div>
+    <div class="eyebox"><svg id="eye" viewBox="0 0 500 500" aria-label="An eye inside a flower whose petals are circuit traces; it follows your pointer"></svg><span class="stamp">Veritas · VIT</span></div>
+  </div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+  <div class="sh reveal"><h2>Beyond the Bench</h2><p>9.09 CGPA. Curious well past the syllabus.</p></div>
+  <div class="beyond reveal">
+    <div><h3>Student Representative</h3><p>Electrical &amp; Computer Science, 2025–26. The voice of the department's students on academic concerns.</p></div>
+    <div><h3>VIT Stellar · Core</h3><p>Ran workshops on model-rocket construction and telescope assembly — design, build, launch. Wrote astronomy pieces for the club newsletter.</p></div>
+    <div><h3>Pulled toward</h3><p>Quantum technology, particle physics, astrophysics and plasma physics.</p></div>
+    <div><h3>Off the clock</h3><p>Reading, writing, guitar. English, Hindi, some Spanish.</p></div>
+  </div>
+</div></section>
+
+<section class="band rule contact" id="contact"><div class="wrap">
+  <h2 class="reveal">Let's build<br>something that listens.</h2>
+  <p class="reveal" style="max-width:560px;color:var(--dim);margin-top:24px">Available May–July 2027 for hardware development, embedded firmware, instrumentation, experimental testing or research-oriented engineering work.</p>
+  <div class="clist reveal">
+    <a href="mailto:shristi.sahani2024@vitstudent.ac.in"><span class="mono hint">University email</span><span class="serif">shristi.sahani2024@vitstudent.ac.in</span></a>
+    <a href="mailto:shristisahani29@gmail.com"><span class="mono hint">Personal</span><span class="serif">shristisahani29@gmail.com</span></a>
+    <a href="https://linkedin.com/in/shristi-sahani" target="_blank" rel="noopener"><span class="mono hint">LinkedIn ↗</span><span class="serif">in/shristi-sahani</span></a>
+    <a href="https://doi.org/10.1038/s41598-026-77398-5" target="_blank" rel="noopener"><span class="mono hint">Publication ↗</span><span class="serif">doi 10.1038/s41598-026-77398-5</span></a>
+  </div>
+</div></section>
+</main>
+<footer class="mono"><div class="wrap"><span>© 2026 Shristi Sahani</span><span>Vellore Institute of Technology, India</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mode = 0; // 0 healthy, 1 outer, 2 inner
+const strikes = [];
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- mode buttons ---------- */
+const readouts = ['Condition <b>healthy</b> · noise floor only','Condition <b>outer-race defect</b> · impulses at a fixed rate','Condition <b>inner-race defect</b> · impulses modulated by shaft turn'];
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  mode = +b.dataset.m;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.getElementById('readout').innerHTML = readouts[mode];
+  if (window.__setDefect) window.__setDefect(mode);
+}));
+
+/* ---------- vibration signal ---------- */
+function sig(t){
+  let y = (Math.sin(t*61)+Math.sin(t*97+1)+Math.sin(t*173+2))*.05 + Math.sin(t*6.3)*.08;
+  if (mode){
+    const per = mode===1 ? .55 : .42;
+    const k = Math.floor(t/per), dt = t - k*per;
+    const amp = mode===1 ? 1 : .55 + .45*Math.sin(k*per*2.1);
+    y += amp*Math.exp(-dt*14)*Math.sin(dt*120);
+  }
+  for (const s of strikes){ const dt = t - s.t; if (dt>0 && dt<.6) y += s.a*Math.exp(-dt*10)*Math.sin(dt*150); }
+  return y;
+}
+
+/* ---------- wave canvas: dust band ---------- */
+const wv = document.getElementById('wave'), wx = wv.getContext('2d');
+let W=0,H=0,DPR=Math.min(devicePixelRatio||1,2), t0=performance.now()/1000;
+function size(){ W=wv.clientWidth; H=wv.clientHeight; wv.width=W*DPR; wv.height=H*DPR; wx.setTransform(DPR,0,0,DPR,0,0); }
+const ro = new ResizeObserver(size); ro.observe(wv);
+const seeds = Array.from({length:2600},()=>[Math.random(),Math.random()*2-1,Math.random()]);
+let hoverX=-1, lastStrike=0;
+wv.addEventListener('pointermove', e => {
+  const r = wv.getBoundingClientRect(); hoverX = e.clientX - r.left;
+  const now = performance.now()/1000;
+  if (now - lastStrike > .18){ strikes.push({t: now - t0 + (1 - hoverX/W)*0, a:.9}); lastStrike = now; if (strikes.length>12) strikes.shift(); }
+});
+wv.addEventListener('pointerleave', ()=> hoverX=-1);
+function drawWave(){
+  const now = performance.now()/1000 - t0;
+  wx.clearRect(0,0,W,H);
+  const span = 3.2, mid = H/2, A = H*.34;
+  for (const [u,v,w] of seeds){
+    const x = u*W, t = now - span + u*span;
+    const y = mid + sig(t)*A*-1 + v*(6 + Math.abs(sig(t))*22)*(w*w);
+    wx.fillStyle = w>.93 ? 'rgba(159,176,127,.9)' : `rgba(233,226,208,${.18+.5*(1-w)})`;
+    wx.fillRect(x, y, w>.97?2:1.2, w>.97?2:1.2);
+  }
+  for (let i=0;i<70;i++){ const x=Math.random()*W, y=Math.random()*H; wx.fillStyle='rgba(233,226,208,.15)'; wx.fillRect(x,y,1,1); }
+  if (hoverX>=0){ wx.strokeStyle='rgba(159,176,127,.5)'; wx.beginPath(); wx.moveTo(hoverX,0); wx.lineTo(hoverX,H); wx.stroke(); }
+}
+
+/* ---------- spectrogram ---------- */
+const sp = document.getElementById('spec'), sx = sp.getContext('2d');
+let SW=0,SH=0;
+const ro2 = new ResizeObserver(()=>{ SW=sp.clientWidth; SH=sp.clientHeight; sp.width=SW; sp.height=SH; sx.fillStyle='#0d0d0c'; sx.fillRect(0,0,SW,SH); }); ro2.observe(sp);
+let col=0;
+function drawSpec(){
+  if (!SW) return;
+  const now = performance.now()/1000 - t0;
+  const img = sx.getImageData(2,0,SW-2,SH); sx.putImageData(img,0,0);
+  const rows = Math.ceil(SH/2), per = mode===1?.55:.42;
+  const ph = mode ? ((now % per)/per) : 1;
+  for (let r=0;r<rows;r++){
+    const f = 1 - r/rows;
+    let e = .08*Math.random() + .25*Math.exp(-((f-.12)**2)/.002);
+    if (mode) e += Math.exp(-ph*9) * Math.exp(-((f-.62)**2)/.02) * (mode===2? .7 : 1);
+    for (const s of strikes){ const dt = now - s.t; if (dt>0&&dt<.4) e += Math.exp(-dt*12)*Math.exp(-((f-.75)**2)/.03); }
+    const c = Math.min(1,e);
+    sx.fillStyle = c>.55 ? `rgba(159,176,127,${c})` : `rgba(233,226,208,${c*.9})`;
+    sx.fillRect(SW-2, r*2, 2, 2);
+  }
+  col++;
+}
+
+/* ---------- Veritas eye ---------- */
+const eye = document.getElementById('eye');
+let petals='';
+for (let i=0;i<8;i++){
+  const a = i*45;
+  petals += `<g transform="rotate(${a} 250 250)"><path d="M250 250 C205 170 215 70 250 30 C285 70 295 170 250 250Z" fill="#e6dfcc" opacity=".94"/><path d="M250 225V70M250 150h-14v-30M250 120h12v-26" stroke="#121110" stroke-opacity=".28" fill="none" stroke-width="1.2"/><circle cx="236" cy="120" r="2.5" fill="#121110" opacity=".3"/><circle cx="262" cy="94" r="2.5" fill="#121110" opacity=".3"/></g>`;
+}
+let rays=''; for(let i=0;i<48;i++){ const a=i/48*Math.PI*2; rays+=`<path d="M${250+Math.cos(a)*18} ${250+Math.sin(a)*18}L${250+Math.cos(a)*38} ${250+Math.sin(a)*38}" stroke="#2f3b22" stroke-width="1.3"/>`; }
+eye.innerHTML = `<defs><radialGradient id="ir"><stop offset="0" stop-color="#3a4a2a"/><stop offset=".6" stop-color="#7f9360"/><stop offset="1" stop-color="#3d3a2a"/></radialGradient><clipPath id="lid"><path d="M150 250 Q250 175 350 250 Q250 325 150 250Z"/></clipPath></defs>
+${petals}<path d="M150 250 Q250 175 350 250 Q250 325 150 250Z" fill="#efe9da" stroke="#5a4a3a" stroke-width="2"/>
+<g clip-path="url(#lid)"><g id="iris"><circle cx="250" cy="250" r="44" fill="url(#ir)"/>${rays}<circle cx="250" cy="250" r="16" fill="#0d0d0c"/><circle cx="242" cy="241" r="5" fill="#fff" opacity=".8"/></g></g>
+<path d="M150 250 Q250 175 350 250" stroke="#3a2e24" stroke-width="3" fill="none"/>`;
+const iris = document.getElementById('iris');
+addEventListener('pointermove', e => {
+  const r = eye.getBoundingClientRect(); const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const dx=e.clientX-cx, dy=e.clientY-cy, d=Math.hypot(dx,dy)||1, m=Math.min(1,d/400);
+  iris.setAttribute('transform',`translate(${dx/d*42*m} ${dy/d*22*m})`);
+});
+
+/* ---------- field cards ---------- */
+const fields = [
+  ['Embedded systems','Firmware that lives close to the metal. Currently developing an industry-oriented embedded prototype that joins hardware and software around a practical problem.','<rect x="30" y="30" width="40" height="40"/><path d="M38 30V18M46 30V18M54 30V18M62 30V18M38 70v12M46 70v12M54 70v12M62 70v12M30 38H18M30 50H18M30 62H18M70 38h12M70 50h12M70 62h12"/><circle cx="40" cy="40" r="2"/>'],
+  ['Electronic hardware','From topology to bench: converters simulated, built and measured — 200 W at 91% efficiency so far.','<path d="M10 50h15l5-12 10 24 10-24 10 24 10-24 5 12h15"/><path d="M50 20v12M50 68v12"/><circle cx="50" cy="15" r="4"/><circle cx="50" cy="85" r="4"/>'],
+  ['Instrumentation','Sensing is a promise about the truth of a measurement. Vibration acquisition and signal pipelines for fault diagnosis.','<rect x="12" y="20" width="76" height="56" rx="4"/><path d="M20 56c6 0 6-20 12-20s6 28 12 28 6-36 12-36 6 22 12 22 6-8 12-8"/><path d="M12 64h76" stroke-dasharray="2 3"/><circle cx="30" cy="84" r="4"/><circle cx="70" cy="84" r="4"/>'],
+  ['Robotics','Where control systems, power and sensing finally meet a moving body. Built on model-rocket and telescope work at Stellar.','<circle cx="22" cy="80" r="8"/><path d="M22 72l20-30 26 10 16-24"/><circle cx="42" cy="42" r="5"/><circle cx="68" cy="52" r="5"/><path d="M84 28l8-6M84 28l8 4"/><path d="M8 88h28"/>'],
+  ['Electrical engineering','Power systems analysis, machines and control — the grid-scale view behind every small converter.','<circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="22"/><path d="M50 16v68M16 50h68" stroke-dasharray="2 4"/><path d="M28 50c5-10 10-10 15 0s10 10 15 0 10-10 15 0" />'],
+  ['Research &amp; testing','Hypothesis, ablation, measurement, repeat. Open to experimental testing and research-oriented engineering work.','<path d="M38 12h24M42 12v28L20 82c-2 4 0 8 5 8h50c5 0 7-4 5-8L58 40V12"/><path d="M28 66h44"/><circle cx="44" cy="76" r="3"/><circle cx="58" cy="72" r="2"/>']
+];
+const track = document.getElementById('track');
+track.innerHTML = fields.map(([t,d,s])=>`<article class="card"><div class="pic"><svg viewBox="0 0 100 100" fill="none" stroke="#e9e2d0" stroke-width="1.2">${s}</svg></div><h3>${t}</h3><p>${d}</p></article>`).join('');
+const step = d => track.scrollBy({left:d*(track.querySelector('.card').offsetWidth+18),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1); document.getElementById('next').onclick=()=>step(1);
+track.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){step(1);e.preventDefault()} if(e.key==='ArrowLeft'){step(-1);e.preventDefault()} });
+
+/* ---------- 3D bearing ---------- */
+function bearing(){
+  if (!window.THREE) return null;
+  const cv = document.getElementById('bearing');
+  const R = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S = new THREE.Scene(), C = new THREE.PerspectiveCamera(40,1,.1,100);
+  C.position.set(0,0,9);
+  const mat = (c,s,o)=> new THREE.PointsMaterial({color:c,size:s,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending});
+  const cloud = (pts,m)=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3)); return new THREE.Points(g,m); };
+  const torus = (Rr,r,n,flat)=>{ const p=[]; for(let i=0;i<n;i++){ const u=Math.random()*Math.PI*2, v=Math.random()*Math.PI*2; const rr=r*(flat?1:1)+ (Math.random()-.5)*.03; p.push((Rr+rr*Math.cos(v))*Math.cos(u),(Rr+rr*Math.cos(v))*Math.sin(u),rr*Math.sin(v)*flat);} return p; };
+  const sphere = (r,n)=>{ const p=[]; for(let i=0;i<n;i++){ const z=Math.random()*2-1, a=Math.random()*Math.PI*2, s=Math.sqrt(1-z*z); p.push(r*s*Math.cos(a),r*s*Math.sin(a),r*z);} return p; };
+  const G = new THREE.Group(); S.add(G);
+  const cream = 0xe9e2d0, sage = 0x9fb07f;
+  const outer = cloud(torus(2.35,.32,7000,1.4),mat(cream,.028,.75)); G.add(outer);
+  const inner = new THREE.Group(); G.add(inner);
+  inner.add(cloud(torus(1.15,.26,4500,1.4),mat(cream,.028,.75)));
+  const shaft=[]; for(let i=0;i<2500;i++){ const a=Math.random()*Math.PI*2; shaft.push(.62*Math.cos(a),.62*Math.sin(a),(Math.random()-.5)*4.2);} inner.add(cloud(shaft,mat(cream,.02,.35)));
+  const cage = new THREE.Group(); G.add(cage);
+  const NB=9; const balls=[];
+  for(let i=0;i<NB;i++){ const b=cloud(sphere(.44,600),mat(cream,.026,.85)); const a=i/NB*Math.PI*2; b.position.set(Math.cos(a)*1.75,Math.sin(a)*1.75,0); cage.add(b); balls.push(b); }
+  cage.add(cloud(torus(1.75,.03,1500,1),mat(cream,.015,.4)));
+  const defect = sphere(.12,260);
+  const dOuter = cloud(defect,mat(sage,.05,1)); dOuter.position.set(0,2.1,.25); dOuter.visible=false; G.add(dOuter);
+  const dInner = cloud(defect,mat(sage,.05,1)); dInner.position.set(1.38,0,.25); dInner.visible=false; inner.add(dInner);
+  window.__setDefect = m => { dOuter.visible = m===1; dInner.visible = m===2; };
+  const dust=[]; for(let i=0;i<1600;i++){ dust.push((Math.random()-.5)*26,(Math.random()-.5)*16,(Math.random()-.5)*12-4);} const D=cloud(dust,mat(cream,.022,.35)); S.add(D);
+  let tx=-.5, ty=.5, rx=-.5, ry=.5, drag=null, mx=0, my=0;
+  cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY,tx,ty}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove',e=>{ if(drag){ ty=drag.ty+(e.clientX-drag.x)*.006; tx=drag.tx+(e.clientY-drag.y)*.006; } });
+  cv.addEventListener('pointerup',()=>drag=null);
+  addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; });
+  function resize(){ const w=cv.clientWidth,h=cv.clientHeight; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix(); const narrow=w<700; G.position.set(narrow?0:2.4, narrow?1.2:.5, 0); G.scale.setScalar(narrow?.82:1); }
+  const ro3=new ResizeObserver(resize); ro3.observe(cv);
+  let ang=0, last=performance.now();
+  return now=>{
+    const dt=Math.min(.05,(now-last)/1000); last=now;
+    const sc = scrollY/innerHeight;
+    ang += dt*(RM?0:1);
+    inner.rotation.z = ang*1.6; cage.rotation.z = ang*.65;
+    balls.forEach(b=>{ b.rotation.z -= dt*4; });
+    if(!drag && !RM) ty += dt*.08;
+    rx += ((tx+my*.3) - rx)*.06; ry += ((ty+mx*.4) - ry)*.06;
+    G.rotation.x = rx + sc*.6; G.rotation.y = ry;
+    // pulse defect when a ball passes
+    if (mode){ const p = Math.abs(Math.sin(ang*(mode===1?5.8:7.4))); (mode===1?dOuter:dInner).material.size = .04 + .07*p**8; }
+    D.rotation.y = ang*.02;
+    R.render(S,C);
+  };
+}
+let draw3d = null;
+function boot(){ draw3d = bearing(); if (draw3d) window.__setDefect(mode); }
+if (window.THREE) boot(); else addEventListener('load', boot);
+
+let frame=0;
+function loop(now){
+  drawWave(); if (frame++%2===0) drawSpec();
+  if (draw3d) draw3d(now);
+  if (!RM) requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+if (RM) setInterval(()=>loop(performance.now()), 1000);
+}
+</script>
+</body>
+</html>
