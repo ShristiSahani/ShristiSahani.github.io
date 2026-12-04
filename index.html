@@ -185,7 +185,7 @@ section{position:relative}
 <div class="cur" aria-hidden="true"></div><div class="cdot" aria-hidden="true"></div>
 
 <nav>
-  <div class="l"><a class="lab" href="#domains">Electrical &amp; electronics</a><a class="lab" href="#research">Research</a><a class="lab" href="#fields">Interests</a></div>
+  <div class="l"><a class="lab" href="#work">Work</a><a class="lab" href="#domains">Electrical &amp; electronics</a><a class="lab" href="#research">Research</a><a class="lab" href="#fields">Interests</a></div>
   <a class="logo" href="#hero" aria-label="Back to top">s<span>.</span></a>
   <div class="r"><a class="lab" href="#contact">Contact</a><a class="pill" href="Shristi_Sahani_CV.pdf" target="_blank" rel="noopener">CV ↗</a></div>
 </nav>
@@ -229,6 +229,16 @@ section{position:relative}
     <div class="hello"><p class="ital" style="font-size:24px;color:var(--ink);line-height:1.15">Notes, ideas or an internship? I'd love to hear from you.</p><a href="mailto:shristisahani29@gmail.com">Say hello →</a></div>
   </div>
 </section>
+
+<section id="work"><div class="pad">
+  <h2 class="disp">My <span class="co">work.</span></h2>
+  <div class="rows fade">
+    <div class="rowi"><span class="lab dim">01</span><div><h3>Research Intern, CSIR-CSIO</h3><p>Jun 2026 – present · Power electronics and converter design: simulation, analysis and experimental validation</p></div><span class="arrow">→</span></div>
+    <div class="rowi"><span class="lab dim">02</span><div><h3>Cascaded LLC converter for EV charging</h3><p>200 W prototype · 91% efficient · wide input range, simulated in MATLAB, Simulink and PLECS</p></div><span class="arrow">→</span></div>
+    <div class="rowi"><span class="lab dim">03</span><div><h3>Bearing fault diagnosis, <i>Scientific Reports</i></h3><p>Built the signal-processing pipeline and ran the ablation studies</p></div><span class="arrow">→</span></div>
+    <div class="rowi"><span class="lab dim">04</span><div><h3>Embedded systems prototype</h3><p>Hardware and firmware for a practical industrial problem · in progress</p></div><span class="arrow">→</span></div>
+  </div>
+</div></section>
 
 <section id="domains">
   <div class="sticky">
@@ -657,9 +667,9 @@ gl_FragColor=vec4(col,vA*smoothstep(1.,.55,r2));}`});
   const POSE = {
     hero:[2.3,0,0,.15,0,1],
     research:[3.1,1,-.5,.45,-.55,.72],
-    fields:[-3,-.4,0,-.25,.3,.75], toolkit:[0,1.7,-1,.8,.1,.8], beyond:[2.8,.2,0,.25,.3,.9], contact:[2.6,.5,0,.15,.2,.8]
+    work:[3,0,0,-.25,.5,.78], fields:[-3,-.4,0,-.25,.3,.75], toolkit:[0,1.7,-1,.8,.1,.8], beyond:[2.8,.2,0,.25,.3,.9], contact:[2.6,.5,0,.15,.2,.8]
   };
-  const shapeOf = {hero:0,research:10,fields:11,toolkit:12,beyond:13,contact:14};
+  const shapeOf = {hero:0,research:10,work:4,fields:11,toolkit:12,beyond:13,contact:14};
   const DOM = [[2,[2.6,-.1,0,.05,.55,.78]],[3,[2.8,0,0,-.35,.7,.8]],[4,[2.7,0,0,-.25,.5,.9]],[5,[2.7,-.2,0,.75,.35,.9]],[6,[3,-.3,0,.8,.3,.7]],[7,[3,.1,0,.25,.35,.6]],[8,[2.6,.4,0,.1,.4,.9]]];
   const lp = (A,B2,t) => A.map((v,k) => lerp(v,B2[k],t));
   function stops(){
