@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: romantic and precise — an engineer's portfolio dressed like a Tuscan garden invitation.
-   IDEA: a Renaissance garden studio where glittering dust sculpts machines; the bearing is taken apart and put back like a keepsake.
+   IDEA: a Renaissance garden studio where glittering dust sculpts machines; a chip stack opens into the layers of her work.
    PICTURE: full-screen particle sculptures in sage, rose and gold over parchment.
    COLOUR and TYPE: parchment ground, olive-sage and sky haze, rose-red accents, burgundy, gold; Cormorant Garamond caps, EB Garamond body.
    LAYOUT: one screen per chapter, a short pinned teardown, big readable copy. */
@@ -56,29 +56,33 @@ h2.disp{font-size:clamp(46px,6vw,96px)}
 .fade{opacity:0;transform:translateY(18px);transition:opacity .9s .25s,transform .9s .25s}
 .on .fade{opacity:1;transform:none}
 /* hero */
-#hero{height:100svh;min-height:680px}
-.n1,.n2{position:absolute;font-size:clamp(68px,13vw,210px)}
-.n1{left:max(3vw,16px);top:15vh;font-weight:600;letter-spacing:.02em}
-.n2{right:max(3vw,16px);top:46vh;font-weight:600;letter-spacing:.02em}
-.hinfo{position:absolute;left:max(3vw,16px);bottom:7vh;max-width:min(540px,90vw)}
+#hero{min-height:100svh}
+.hgrid{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:4vw;padding:110px max(4vw,18px) 6vh}
+.hname{font-size:clamp(64px,9.5vw,160px);font-weight:600;letter-spacing:.02em;line-height:.95}
+.hname .co{display:inline-block;margin-top:.14em}
+.hinfo{margin-top:clamp(28px,4vh,48px);max-width:min(560px,100%)}
 .hinfo b{display:block;font:600 clamp(24px,2.2vw,32px)/1.15 "Cormorant Garamond",serif}
 .hinfo p{margin:6px 0 0;font-size:19px;color:var(--dim)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .tags span{padding:6px 16px;border:1px solid rgba(95,122,98,.45);border-radius:999px;background:rgba(246,241,228,.65);font-size:17px;color:var(--sage)}
+.arch{justify-self:center;position:relative;margin:0;width:min(370px,28vw);aspect-ratio:520/724;transition:transform .3s ease-out}
+.arch img{display:block;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 16px 16px;box-shadow:0 30px 70px rgba(70,50,30,.28)}
+.arch::before{content:"";position:absolute;inset:0;border:1.5px solid var(--gold);border-radius:999px 999px 16px 16px;transform:translate(16px,16px);z-index:-1}
+.arch figcaption{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);white-space:nowrap;padding:8px 18px;border-radius:999px;background:var(--wine);color:#f4ecdb;font-size:16px;box-shadow:0 10px 24px rgba(90,26,36,.25)}
 /* anatomy (pinned) */
 #anatomy{height:250vh}
 .sticky{position:sticky;top:0;height:100svh;overflow:hidden}
-.sticky h2{transition:opacity .2s;position:absolute;left:max(4vw,18px);top:120px}
+.sticky h2{transition:opacity .2s;position:absolute;left:max(4vw,18px);top:120px;max-width:44vw}
 .cap{position:absolute;left:max(4vw,18px);bottom:9vh;max-width:min(560px,88vw);font:600 clamp(26px,2.4vw,36px)/1.2 "Cormorant Garamond",serif;transition:opacity .4s}
 .bar{position:absolute;right:max(4vw,18px);bottom:9vh;width:160px;height:2px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--rose)}
 .lbl{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .35s}
 .lbl::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 5px rgba(184,71,62,.2)}
-.lbl::after{content:"";position:absolute;left:0;bottom:0;width:1px;height:var(--h,70px);background:var(--ink)}
-.lbl div{position:absolute;left:-2px;bottom:var(--h,70px);transform:translateY(-6px);white-space:nowrap;padding:8px 16px;border-radius:4px;background:rgba(246,241,228,.94);border:1px solid rgba(168,135,63,.45);box-shadow:0 10px 30px rgba(80,60,30,.14)}
-.lbl.dn::after{bottom:auto;top:0}.lbl.dn div{bottom:auto;top:var(--h,70px);transform:translateY(6px)}
-.lbl b{display:block;font:600 21px/1.1 "Cormorant Garamond",serif}
-.lbl small{font:italic 15px "EB Garamond",serif;color:var(--rose)}
+.lbl::after{content:"";position:absolute;left:0;top:0;height:1px;width:var(--w,90px);background:var(--ink)}
+.lbl div{position:absolute;left:var(--w,90px);top:0;transform:translateY(-50%);width:max-content;max-width:min(330px,42vw);padding:10px 16px;border-radius:6px;background:rgba(246,241,228,.95);border:1px solid rgba(168,135,63,.45);box-shadow:0 10px 30px rgba(80,60,30,.14)}
+.lbl small{display:block;font:italic 15px/1.2 "EB Garamond",serif;color:var(--rose)}
+.lbl b{display:block;font:600 22px/1.1 "Cormorant Garamond",serif;margin:2px 0}
+.lbl span{display:block;font-size:16px;line-height:1.3;color:var(--dim)}
 /* signal */
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .seg button{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:rgba(246,241,228,.7);font-size:18px;cursor:none;transition:all .25s}
@@ -126,8 +130,9 @@ h2.disp{font-size:clamp(46px,6vw,96px)}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 @media(max-width:900px){
  nav .links{display:none}
- .n1{top:14vh}.n2{top:auto;bottom:36vh}
- .hinfo{bottom:5vh}
+ .hgrid{grid-template-columns:minmax(0,1fr);padding-top:100px;gap:36px}
+ .arch{width:min(280px,64vw);order:-1}
+ .lbl div{max-width:52vw;padding:6px 10px}.lbl b{font-size:17px}.lbl span{font-size:13px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .screen{transform:none}
  .clinks{align-items:flex-start}
@@ -146,26 +151,30 @@ h2.disp{font-size:clamp(46px,6vw,96px)}
 
 <nav>
   <a class="logo" href="#hero">Shristi<span>.</span></a>
-  <div class="links"><a href="#anatomy">Teardown</a><a href="#building">Work</a><a href="#research">Research</a><a href="#fields">Interests</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#anatomy">About</a><a href="#research">Research</a><a href="#fields">Interests</a><a href="#contact">Contact</a></div>
   <a class="pill" href="Shristi_Sahani_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
 </nav>
 
 <main>
 <section id="hero" class="on">
-  <h1 class="disp n1"><span class="w"><span>Shristi</span></span></h1>
-  <p class="disp n2" aria-hidden="true"><span class="co"><span class="w"><span>Sahani</span></span></span></p>
-  <div class="hinfo fade">
-    <b>Electrical &amp; Computer Science Engineering</b>
-    <p>Vellore Institute of Technology, India · Co-author in <i>Scientific Reports</i></p>
-    <div class="tags"><span>Embedded systems</span><span>Electronic hardware</span><span>Instrumentation</span><span>Robotics</span></div>
+  <div class="hgrid">
+    <div>
+      <h1 class="disp hname"><span class="w"><span>Shristi</span></span><br><span class="co"><span class="w"><span>Sahani</span></span></span></h1>
+      <div class="hinfo fade">
+        <b>Electrical &amp; Computer Science Engineering</b>
+        <p>Vellore Institute of Technology, India · Co-author in <i>Scientific Reports</i></p>
+        <div class="tags"><span>Embedded systems</span><span>Electronic hardware</span><span>Instrumentation</span><span>Robotics</span></div>
+      </div>
+    </div>
+    <figure class="arch fade" id="arch"><img src="shristi.jpg" alt="Shristi Sahani" width="520" height="724"><figcaption>Hi, I'm Shristi</figcaption></figure>
   </div>
 </section>
 
 <section id="anatomy">
   <div class="sticky">
-    <h2 class="disp">Anatomy of<br>a <span class="co">Bearing</span></h2>
+    <h2 class="disp">What I'm<br>made <span class="co">of</span></h2>
     <div id="labels"></div>
-    <p class="cap" id="cap">Five parts. One machine.</p>
+    <p class="cap" id="cap">One engineer, five layers.</p>
     <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
   </div>
 </section>
@@ -179,15 +188,6 @@ h2.disp{font-size:clamp(46px,6vw,96px)}
       <button data-m="1" aria-pressed="false">Outer-race fault</button>
       <button data-m="2" aria-pressed="false">Inner-race fault</button>
     </div>
-  </div>
-</div></section>
-
-<section id="building"><div class="pad">
-  <h2 class="disp">What I'm<br><span class="co">Building</span></h2>
-  <div class="rows fade">
-    <div class="rowi"><span class="mono dim">01</span><div><h3>Embedded systems prototype</h3><p>Hardware and firmware for a practical industrial problem. In progress.</p></div><span class="arrow">→</span></div>
-    <div class="rowi"><span class="mono dim">02</span><div><h3>Cascaded LLC converter for EV charging</h3><p>200 W prototype · 91% efficiency</p></div><span class="arrow">→</span></div>
-    <div class="rowi"><span class="mono dim">03</span><div><h3>Research Intern, CSIR-CSIO</h3><p>Power electronics and converter design</p></div><span class="arrow">→</span></div>
   </div>
 </div></section>
 
@@ -253,6 +253,15 @@ h2.disp{font-size:clamp(46px,6vw,96px)}
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mode = 0, clock = 0, mx = 99, my = 0, px = -100, py = -100;
 
+/* in-page links scroll without adding #section to the URL */
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href'));
+  if (!t) return;
+  e.preventDefault();
+  t.scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
+}));
+
 /* word split for headings */
 document.querySelectorAll('h2.disp').forEach(h => {
   const walk = n => [...n.childNodes].forEach(c => {
@@ -289,6 +298,9 @@ document.querySelectorAll('a,button,.rowi,.grid div').forEach(el => { el.addEven
   let d='M0 55'; for(let x=0;x<=760;x+=2){ const k=Math.floor(x/95), dt=(x-k*95)/95; const y=55+4*Math.sin(x*.9)+3*Math.sin(x*.37)+38*Math.exp(-dt*9)*Math.sin(dt*60); d+=`L${x} ${y.toFixed(1)}`; }
   pl.innerHTML=g+`<path d="${d}" fill="none" stroke="#b8473e" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
 }
+/* portrait tilt */
+const archFig = document.getElementById('arch');
+addEventListener('pointermove', e => { if (innerWidth < 900) return; const dx = e.clientX/innerWidth-.5, dy = e.clientY/innerHeight-.5; archFig.style.transform = `perspective(900px) rotateY(${dx*10}deg) rotateX(${-dy*8}deg)`; });
 /* tilting paper screen */
 const scr = document.getElementById('screen');
 addEventListener('pointermove', e => {
@@ -303,11 +315,17 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 }));
 
 /* teardown labels */
-const parts = [['Shaft','fr · shaft speed',2,.62],['Inner race','BPFI',1,1.42],['Rolling elements','BSF',0,2.14],['Cage','FTF',-1,1.85],['Outer race','BPFO',-2,2.64]];
+const parts = [
+  ['Heat spreader','Research','Co-author, Scientific Reports (Nature Portfolio)',2,1.25],
+  ['Silicon die','Embedded systems','Industry-oriented prototype, in progress',1,.9],
+  ['Interposer','Power electronics','200 W cascaded LLC converter · 91% efficient',0,1.4],
+  ['Substrate','Research Intern, CSIR-CSIO','Converter design and validation',-1,1.7],
+  ['Circuit board','Foundations','Power systems · microcontrollers · signal processing',-2,2.2]
+];
 const lblBox = document.getElementById('labels');
-lblBox.innerHTML = parts.map(([n,t],k) => `<div class="lbl${k%2?' dn':''}" style="--h:${[70,60,120,110,70][k]}px"><div><b>${n}</b><small>${t}</small></div></div>`).join('');
+lblBox.innerHTML = parts.map(([l,t,d]) => `<div class="lbl"><div><small>${l}</small><b>${t}</b><span>${d}</span></div></div>`).join('');
 const lbls = [...lblBox.children];
-const caps = ['Five parts. One machine.','Each part fails with its own rhythm.','My research teaches a vision transformer to hear which one.'];
+const caps = ['One engineer, five layers.','Pull it apart to see what I\'m made of.','Put back together, it works as one system.'];
 const anH = document.querySelector('.sticky h2'), capEl = document.getElementById('cap'), barEl = document.getElementById('barfill');
 let capNow = 0;
 
@@ -331,27 +349,34 @@ function world(){
 
   for (let i=0;i<N;i++){
     const f = i/N; let p;
-    /* 0 bearing — layers: shaft +2, inner +1, balls 0, cage -1, outer -2 */
-    if (f < .28){ p=tor(2.3,.34,1.3); set(0,i,...p); ly[i]=-2; }
-    else if (f < .46){ p=tor(1.15,.27,1.3); set(0,i,...p); pa[i]=1; ly[i]=1; }
-    else if (f < .78){ const b=Math.floor(rnd()*9), a=b/9*TAU; p=sph(.42,true); set(0,i,Math.cos(a)*1.72+p[0],Math.sin(a)*1.72+p[1],p[2]); pa[i]=2; ly[i]=0; }
-    else if (f < .9){ if (rnd()<.65){ const a=rnd()*TAU; set(0,i,1.72*Math.cos(a)+ru(-.04,.04),1.72*Math.sin(a)+ru(-.04,.04),(rnd()<.5?-.34:.34)+ru(-.03,.03)); } else { const a=(Math.floor(rnd()*9)+.5)/9*TAU; set(0,i,1.72*Math.cos(a)+ru(-.05,.05),1.72*Math.sin(a)+ru(-.05,.05),ru(-.34,.34)); } pa[i]=2; ly[i]=-1; }
-    else { const a=rnd()*TAU, q=.6*Math.sqrt(rnd()); set(0,i,q*Math.cos(a),q*Math.sin(a),ru(-1.6,1.6)); pa[i]=1; ly[i]=2; }
+    /* 0 chip stack — layers: lid +2, die +1, interposer 0, substrate -1, PCB -2 */
+    { let L, h;
+      if (f < .3){ L=-2; h=2.2; } else if (f < .5){ L=-1; h=1.7; } else if (f < .68){ L=0; h=1.4; } else if (f < .84){ L=1; h=.9; } else { L=2; h=1.25; }
+      const base = L*.14, q = rnd();
+      let x, z, yv = base + ru(0,.06);
+      if (q < .55){ x=ru(-h,h); z=ru(-h,h); if (L===1){ const g=.09; x=Math.round(x/g)*g; z=Math.round(z/g)*g; } }
+      else if (q < .8){ const t=rnd()*4, u=ru(-h,h); [x,z] = t<1?[u,h]:t<2?[h,u]:t<3?[u,-h]:[-h,u]; yv = base + ru(-.03,.09); }
+      else {
+        if (L===-2){ const k=Math.floor(rnd()*8), along=-h+.25+k*(2*h-.5)/7, t=ru(-h,h); [x,z] = rnd()<.5?[t,along]:[along,t]; }
+        else if (L===-1 || L===0){ const g=L===0?.2:.28; x=Math.round(ru(-h,h)/g)*g+ru(-.03,.03); z=Math.round(ru(-h,h)/g)*g+ru(-.03,.03); yv=base+.07+ru(0,.04); }
+        else if (L===1){ const a=rnd()*TAU, r=ru(.2,.45); x=r*Math.cos(a); z=r*Math.sin(a); yv=base+.08; }
+        else { const r=ru(.75,.85)*h, a=rnd()*TAU; x=Math.max(-h,Math.min(h,r*Math.cos(a)*1.4)); z=Math.max(-h,Math.min(h,r*Math.sin(a)*1.4)); yv=base+.1; }
+      }
+      set(0,i,x,yv,z); ly[i]=L; }
     /* 1 wave */
     set(1,i,ru(-6.5,6.5),ru(-.07,.07),ru(-1.6,1.6));
-    /* 2 transformer */
-    if (f < .38){ const [x,y]=rect(3.4,2.6); set(2,i,x+ru(-.24,.24),y+ru(-.24,.24),ru(-.3,.3)); }
-    else if (f < .92){ const side=f<.65?-1:1, t=rnd(), a=t*12*TAU, r=.58+ru(-.09,.09); set(2,i,side*1.7+r*Math.cos(a),-1.0+2*t+ru(-.05,.05),r*Math.sin(a)); }
-    else { const [x,y]=rect(2.2,1.5); set(2,i,x*.6+ru(-.03,.03),y*.6+ru(-.03,.03),ru(-.05,.05)); }
+    /* 2 halo around the portrait */
+    if (f < .62){ const a=rnd()*TAU, r=2.55+(rnd()+rnd()-1)*.28; set(2,i,r*Math.cos(a),r*Math.sin(a)*1.15,ru(-.18,.18)); }
+    else if (f < .8){ const a=rnd()*TAU, r=3.15+ru(-.04,.04); set(2,i,r*Math.cos(a),r*Math.sin(a)*1.15,ru(-.05,.05)); }
+    else { const a=rnd()*TAU, r=ru(2,4.2); set(2,i,r*Math.cos(a),r*Math.sin(a)*1.15,ru(-1,1)); }
     /* 3 helix */
     if (f < .7){ const x=ru(-6,6), ph=x*1.1+(rnd()<.5?0:Math.PI), r=1.05+ru(-.13,.13); set(3,i,x,r*Math.cos(ph)+ru(-.06,.06),r*Math.sin(ph)+ru(-.06,.06)); }
     else { const k=Math.round(ru(-6,6)/.34)*.34, ph=k*1.1, t=ru(-1,1); set(3,i,k+ru(-.03,.03),t*Math.cos(ph),t*Math.sin(ph)); }
-    /* 4 chip */
-    if (f < .22){ set(4,i,ru(-1.2,1.2),ru(-1.2,1.2),ru(.05,.35)); }
-    else if (f < .34){ const g=.06; set(4,i,Math.round(ru(-.55,.55)/g)*g,Math.round(ru(-.55,.55)/g)*g,.42); }
-    else if (f < .46){ const side=Math.floor(rnd()*4), k=Math.floor(rnd()*10), al=-1.05+k*.233, out=ru(1.2,1.5); const q=[[out,al],[-out,al],[al,out],[al,-out]][side]; set(4,i,q[0]+ru(-.04,.04),q[1]+ru(-.04,.04),ru(.05,.15)); }
-    else if (f < .8){ const side=Math.floor(rnd()*4), k=Math.floor(rnd()*10), al=-1.05+k*.233, bend=(k%3-1)*.55, t=rnd(); let a,b; if(t<.5){a=1.5+t*2.2;b=al}else{a=2.6+(t-.5)*1.5;b=al+bend*(t-.5)*2} const q=[[a,b],[-a,b],[b,a],[b,-a]][side]; set(4,i,q[0],q[1]+ru(-.02,.02),ru(-.02,.02)); }
-    else { set(4,i,ru(-3.3,3.3),ru(-3.3,3.3),ru(-.12,-.05)); }
+    /* 4 sensor network */
+    { const nd = k => [Math.sin(k*12.9898)*3.1, Math.sin(k*78.233+1)*2.1, Math.sin(k*39.42+2)*1.1];
+      const k = Math.floor(rnd()*16), a = nd(k);
+      if (f < .38){ p=sph(.2,true); set(4,i,a[0]+p[0],a[1]+p[1],a[2]+p[2]); }
+      else { const b = nd((k + 1 + Math.floor(rnd()*3)) % 16), t = rnd(); set(4,i,a[0]+(b[0]-a[0])*t+ru(-.02,.02),a[1]+(b[1]-a[1])*t+ru(-.02,.02),a[2]+(b[2]-a[2])*t); } }
     /* 5 gear */
     { const T=14, a=rnd()*TAU, ro=2+(((a*T/TAU)%1)<.5?.4:0);
       if (f<.75){ const r=Math.sqrt(ru(1,ro*ro)); set(5,i,r*Math.cos(a),r*Math.sin(a),ru(-.28,.28)); }
@@ -372,7 +397,7 @@ function world(){
   G.setAttribute('ly', new THREE.BufferAttribute(ly,1));
   G.setAttribute('rnd', new THREE.BufferAttribute(rr,1));
 
-  const pal = [['#6f8a62','#c25a4e'],['#5e8a80','#7f9fb8'],['#c25a4e','#b08a3a'],['#6f8a62','#d38b8b'],['#5f7046','#b08a3a'],['#7f9fb8','#c25a4e'],['#b08a3a','#5e8a80'],['#d38b8b','#6f8a62']];
+  const pal = [['#5f7046','#b08a3a'],['#5e8a80','#7f9fb8'],['#c25a4e','#b08a3a'],['#6f8a62','#d38b8b'],['#5e8a80','#c25a4e'],['#7f9fb8','#c25a4e'],['#b08a3a','#5e8a80'],['#d38b8b','#6f8a62']];
   const col = h => new THREE.Color(h);
   const U = {uTime:{value:0},uMix:{value:0},uFrom:{value:0},uTo:{value:0},uMode:{value:0},uStrike:{value:-10},uIntro:{value:RM?0:1},uExp:{value:0},uSize:{value:mobile?2.4:1.9},uPR:{value:PR},
     uMouse:{value:new THREE.Vector2(99,99)},
@@ -393,9 +418,9 @@ float sig(float x,float z){
   return y*(1.-.3*z*z);
 }
 vec3 shp(int i){
-  if(i==0){float a=pa>1.5?uTime*.65:(pa>.5?uTime*1.6:0.);return rz(s0,a)+vec3(0.,0.,ly*uExp*1.65);}
+  if(i==0)return s0+vec3(0.,ly*uExp*1.0,0.);
   if(i==1)return vec3(s1.x,s1.y+sig(s1.x,s1.z),s1.z);
-  if(i==2)return s2;if(i==3)return rx(s3,uTime*.5);if(i==4)return s4;
+  if(i==2)return rz(s2,uTime*.06);if(i==3)return rx(s3,uTime*.5);if(i==4)return s4;
   if(i==5)return rz(s5,uTime*.3);
   if(i==6)return rz(s6,uTime*.05);
   return s7+vec3(0.,.35*sin(s7.x*.7+uTime*.8)+.12*sin(s7.x*2.1-uTime),0.);
@@ -433,20 +458,18 @@ gl_FragColor=vec4(col,vA*smoothstep(1.,.55,r2));}`});
 
   /* poses: x,y,z,rx,ry,scale */
   const POSE = {
-    hero:[1.1,-.2,0,-.25,.35,1.0], aStart:[0,-.2,0,-.3,.5,.95],
-    signal:[0,.3,0,.45,0,1], building:[2.6,.1,0,-.25,.5,.9], research:[.5,1.6,-1,.15,-.2,.9],
+    hero:[2.3,0,0,0,0,1], aStart:[-1.7,-.4,0,.5,.78,.9],
+    signal:[0,.3,0,.45,0,1], research:[.5,1.6,-1,.15,-.2,.9],
     fields:[-3,-.4,0,-.55,.3,.7], toolkit:[0,0,-.5,-.35,.4,1], beyond:[2.8,.2,0,.25,.3,.9], contact:[0,.6,0,.1,0,1]
   };
-  const shapeOf = {hero:0,signal:1,building:2,research:3,fields:4,toolkit:5,beyond:6,contact:7};
+  const shapeOf = {hero:2,signal:1,research:3,fields:4,toolkit:5,beyond:6,contact:7};
   const lerp=(a,b,t)=>a+(b-a)*t, ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
   const lp=(A,B,t)=>A.map((v,k)=>lerp(v,B[k],t));
   const anat = document.getElementById('anatomy');
   function anatomyPose(p){
-    const turn = ss(0,.1,p), straight = ss(.7,.84,p);
-    const rx = lerp(lerp(-.3,-.42,turn),0,straight), ry = lerp(lerp(.5,1.0,turn),0,straight);
-    const z = ss(.78,1,p)*8.7, s = lerp(.95,.85,turn) + straight*.1;
-    const exp = ss(.1,.32,p)*(1-ss(.58,.72,p));
-    return {pose:[.35,-.05,z,rx,ry,s], exp};
+    const exp = ss(.1,.34,p)*(1-ss(.7,.9,p));
+    const ry = .78 + (p-.5)*.5, sc = .84 + ss(.88,1,p)*.15;
+    return {pose:[-1.8,-.15,ss(.88,1,p)*1.5,.5,ry,sc], exp};
   }
   function stops(){
     const out = [], H2 = innerHeight/2;
@@ -461,12 +484,16 @@ gl_FragColor=vec4(col,vA*smoothstep(1.,.55,r2));}`});
   const poseAt = st => st.pin ? anatomyPose(st.pin==='start'?0:1).pose : POSE[st.id];
 
   let sx=0,sy=0,lastStrike=0,lastY=-1,last=performance.now();
+  const archEl = document.getElementById('arch');
   const v3 = new THREE.Vector3();
   function frame(now){
     const dt = Math.min(.05,(now-last)/1000); last = now;
     if (!RM) clock += dt;
     U.uIntro.value = RM ? 0 : Math.max(0, 1 - clock/2.4) ** 2;
     U.uTime.value = clock; U.uMode.value = mode;
+    { const r = archEl.getBoundingClientRect(), hh0 = Math.tan(20*Math.PI/180)*9, hw0 = hh0*W/H;
+      POSE.hero[0] = ((r.left + r.width/2)/W*2-1)*hw0; POSE.hero[1] = -((r.top + r.height/2)/H*2-1)*hh0;
+      POSE.hero[5] = Math.max(.5, (r.height/2 + 30)/H*2*hh0/3.1); }
     const y = scrollY;
     let k = ST.length-2, frac = 1;
     if (y <= ST[0].y){ k = 0; frac = 0; }
@@ -476,7 +503,7 @@ gl_FragColor=vec4(col,vA*smoothstep(1.,.55,r2));}`});
     if (A.pin==='start' && B.pin==='end'){
       const r = anatomyPose(frac); pose = r.pose; exp = r.exp; m = 0;
       barEl.style.width = (frac*100)+'%'; anH.style.opacity = 1 - exp*.85;
-      const ci = frac < .22 ? 0 : frac < .6 ? 1 : 2;
+      const ci = frac < .2 ? 0 : frac < .7 ? 1 : 2;
       if (ci !== capNow){ capNow = ci; capEl.style.opacity = 0; setTimeout(()=>{ capEl.textContent = caps[ci]; capEl.style.opacity = 1; }, 250); }
     } else {
       m = A.shape === B.shape ? ss(0,1,frac) : ss(.25,.75,frac);
@@ -493,21 +520,20 @@ gl_FragColor=vec4(col,vA*smoothstep(1.,.55,r2));}`});
     const tmx = mx>50?0:mx, tmy = mx>50?0:my;
     sx += (tmx-sx)*.05; sy += (tmy-sy)*.05;
     let [x,yy,z,rx,ry,sc] = pose;
-    if (narrow){ x = 0; sc *= .62; if (!inPin) yy += 1.6; }
+    const onHero = (A.id==='hero' && m<.5);
+    if (narrow && !onHero){ x = inPin ? -1.1 : 0; sc *= .62; if (!inPin) yy += 1.6; }
     grp.position.set(x, yy, z); grp.scale.setScalar(sc);
     const wob = inPin ? .4 : 1;
     grp.rotation.set(rx - sy*.25*wob + Math.sin(clock*.3)*.05*wob, ry + sx*.35*wob + Math.sin(clock*.2)*.12*wob, 0);
     grp.updateMatrixWorld();
 
     /* labels */
-    const lv = inPin ? ss(.55,.9,exp) : 0;
-    parts.forEach(([n,t,L,r],i) => {
-      const el = lbls[i];
-      if (lv <= .01){ el.style.opacity = 0; return; }
-      v3.set(0, i%2 ? -r : r, L*exp*1.65).applyMatrix4(grp.matrixWorld).project(C);
-      el.style.transform = `translate(${(v3.x*.5+.5)*W}px,${(-v3.y*.5+.5)*H}px)`;
-      el.style.opacity = lv;
-    });
+    const lv = inPin ? ss(.5,.9,exp) : 0;
+    if (lv > .01){
+      const pts = parts.map(([l,t,d,L,h]) => { v3.set(h, L*.14 + L*exp*1.0, h).applyMatrix4(grp.matrixWorld).project(C); return [(v3.x*.5+.5)*W, (-v3.y*.5+.5)*H]; });
+      const col = Math.max(...pts.map(q=>q[0])) + (W<900?24:60);
+      pts.forEach(([x0,y0],i) => { const el = lbls[i]; el.style.transform = `translate(${x0}px,${y0}px)`; el.style.setProperty('--w', (col - x0) + 'px'); el.style.opacity = lv; });
+    } else lbls.forEach(el => el.style.opacity = 0);
 
     const hh = Math.tan(20*Math.PI/180)*9, hw = hh*C.aspect;
     U.uMouse.value.set(mx>50||inPin?99:mx*hw, mx>50||inPin?99:my*hh);
